@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { ArrowUpRight, TrendingUp, Cpu, ChevronDown, ChevronUp, GitBranch } from "lucide-react"
+import { ArrowUpRight, TrendingUp, Cpu, ChevronDown, ChevronUp, GitBranch, Lock } from "lucide-react"
 import { GithubIcon } from "@/components/icons"
 
 interface CaseStudy {
@@ -18,9 +18,9 @@ interface Project {
   metric: string
   metricLabel: string
   stack: string[]
-  note: string
-  githubUrl: string
+  githubUrl?: string
   liveDemoUrl?: string
+  privateNote?: string
   badge: string
   badgeColor: string
   caseStudy: CaseStudy
@@ -31,40 +31,36 @@ const PROJECTS: Project[] = [
     title: "DARKSEID",
     tagline: "LangGraph Multi-Agent Runtime with Semantic Caching",
     description:
-      "Standard multi-agent chains suffer from high tail latency and redundant token costs on semantically similar queries. DARKSEID runs deterministic agent state machines with an in-memory Redis semantic cache, dropping p95 response time by 35%.",
+      "Standard multi-agent chains suffer from high tail latency and redundant token costs on semantically similar queries. DARKSEID runs deterministic agent state machines with a Redis semantic cache, reducing end-to-end latency by 35%.",
     metric: "-35%",
-    metricLabel: "p95 Orchestration Latency with LangGraph & Redis",
+    metricLabel: "Latency Reduction Across 500+ Documents",
     stack: ["LangGraph", "FastAPI", "AWS Bedrock", "Qdrant", "Redis", "Docker"],
-    note: "LangGraph StateGraph → Redis Semantic Cache → Bedrock / Claude 3.5 → Qdrant Vector DB",
-    githubUrl: "https://github.com/PrathameshTawar/darkseid-rag",
-    liveDemoUrl: "https://github.com/PrathameshTawar/darkseid-rag#readme",
+    privateNote: "Private Repo",
     badge: "Core Architecture",
     badgeColor: "bg-[#38A8FF]/10 text-[#38A8FF] border-[#38A8FF]/30",
     caseStudy: {
-      problem: "Multi-hop RAG agents re-executed full planner + retriever + LLM chains even when incoming queries differed only in phrasing, pushing p95 latency past 4.2s.",
-      architecture: ["FastAPI SSE", "Redis Semantic Cache (cos ≥ 0.94)", "12-Node LangGraph", "Qdrant HNSW", "AWS Bedrock"],
-      hardDecision: "Chose a 0.94 cosine similarity threshold in Redis with strict namespace partitioning instead of lowering to 0.88 — sacrificing ~6% cache hit rate to prevent false-positive context leaks.",
-      measurement: "Measured over 500+ indexed documents comparing uncached LangGraph runs vs. semantic-cached runs at p95 latency (120ms TTFT on cache hit, -35% end-to-end p95).",
+      problem: "Multi-hop RAG agents re-executed full retrieval and LLM chains even on semantically repeated queries, increasing response latency.",
+      architecture: ["FastAPI SSE", "Redis Semantic Cache", "LangGraph StateGraph", "Qdrant Vector DB", "AWS Bedrock"],
+      hardDecision: "Added a strict semantic cache lookup before graph execution with namespace isolation so cached hits return without risking cross-tenant context leakage.",
+      measurement: "Measured end-to-end response latency against the uncached baseline across a 500+ document corpus (-35% orchestration latency, -42% retrieval latency).",
     },
   },
   {
     title: "GML Memory Protocol",
     tagline: "Cross-Vendor LLM Context Synchronization",
     description:
-      "Switching between models (Claude, GPT-4, Llama) typically loses conversation history or forces expensive raw context re-ingestion. This patent-filed protocol normalizes episodic memory into compact Protobuf vectors with 99.4% context recall parity.",
+      "Switching between models (OpenAI, Anthropic, Gemini) typically loses conversation history or forces expensive raw context re-ingestion. This patent-filed protocol normalizes episodic memory into compact Protobuf vectors with 99.4% context recall parity.",
     metric: "99.4%",
     metricLabel: "Context Recall Parity Across Model Families",
     stack: ["Python", "pgvector", "FastAPI", "OpenAI SDK", "Anthropic API", "Protobuf"],
-    note: "Patent-filed protocol for vendor-neutral memory persistence",
-    githubUrl: "https://github.com/PrathameshTawar/portfolio",
-    liveDemoUrl: "https://github.com/PrathameshTawar/portfolio#readme",
+    privateNote: "Private (Patent Filed)",
     badge: "Patent Filed",
     badgeColor: "bg-white/10 text-white border-white/25",
     caseStudy: {
-      problem: "Provider-specific message schemas and prompt caching formats lock agent state to one vendor, causing context drift and 2–3x cold-start latency when routing across models.",
+      problem: "Provider-specific message schemas and prompt formats lock agent state to one vendor, causing context drift when routing across models.",
       architecture: ["Model Adapter", "Episodic Extractor", "Protobuf Vectorizer", "pgvector Store", "Cross-Vendor Hydrator"],
-      hardDecision: "Serialized episodic memory into typed Protobuf frames rather than JSON blobs — adding schema migration overhead in exchange for 45% faster cold-start ingestion and deterministic cross-model hydration.",
-      measurement: "Evaluated on multi-turn handoff suites across OpenAI, Anthropic, and Llama 3 by scoring factual entity/intent recall before and after model switches (99.4% parity, -45% cold ingestion latency).",
+      hardDecision: "Serialized canonical context into typed Protobuf embeddings rather than raw JSON chat logs so state transfers cleanly across OpenAI, Anthropic, and Gemini.",
+      measurement: "Evaluated multi-turn handoffs across model families by scoring factual entity and intent recall before and after model switches (99.4% parity).",
     },
   },
   {
@@ -75,36 +71,32 @@ const PROJECTS: Project[] = [
     metric: "Rank 11",
     metricLabel: "National Finalist out of 800+ Teams",
     stack: ["Next.js", "TypeScript", "LangChain", "Celery", "Redis", "PostgreSQL"],
-    note: "Rank 11 out of 800+ national builder teams",
-    githubUrl: "https://github.com/PrathameshTawar/hivemind-ai",
-    liveDemoUrl: "https://github.com/PrathameshTawar/hivemind-ai#readme",
+    privateNote: "Hackathon Build",
     badge: "Hackathon Finalist",
     badgeColor: "bg-[#38A8FF]/10 text-[#38A8FF] border-[#38A8FF]/30",
     caseStudy: {
-      problem: "Single-agent log analyzers hallucinate root causes when correlating cascading microservice failures across traces, metrics, and deployment diffs.",
+      problem: "Single-agent log analyzers hallucinate root causes when correlating cascading microservice failures across traces and deployment logs.",
       architecture: ["Log Ingestor", "Celery Worker Pool", "Debate Agents (LangChain)", "Evidence Scorer", "Next.js Dashboard"],
-      hardDecision: "Bounded agent debate to 2 structured rounds with mandatory log-line citations instead of open-ended loops — cutting token spend by 55% and keeping diagnosis under 15s.",
-      measurement: "Benchmarked on injected production fault scenarios (OOM, connection pool exhaustion, bad env config) and evaluated by Build & Grow AI 2.0 judges (Rank 11 / 800+ teams).",
+      hardDecision: "Bounded agent debate rounds with mandatory log-line citations instead of open-ended loops to keep latency predictable and prevent unsupported guesses.",
+      measurement: "Evaluated on multi-service failure scenarios and ranked 11th out of 800+ teams at Build & Grow AI 2.0.",
     },
   },
   {
     title: "Indic-Language RAG",
     tagline: "Bilingual Retrieval for Low-Resource Dialects",
     description:
-      "Standard embedding models degrade on Indic scripts due to token fragmentation. Implemented a bilingual dense retrieval pipeline using BGE-M3 and quantized FAISS partitions across 7 Indic languages with -42% retrieval latency.",
+      "Standard embedding models degrade on Indic scripts due to token fragmentation. Implemented a bilingual dense retrieval pipeline using IndicBERT / BGE-M3 and FAISS across 7 Indic languages with -42% retrieval latency.",
     metric: "-42%",
-    metricLabel: "Retrieval Latency Reduction & 500+ Documents",
+    metricLabel: "Retrieval Latency & +28% MRR Across 7 Languages",
     stack: ["HuggingFace", "PyTorch", "FAISS", "FastAPI", "BGE-M3", "Streamlit"],
-    note: "+28% MRR improvement over standard multilingual baselines",
-    githubUrl: "https://github.com/PrathameshTawar/indic-rag",
-    liveDemoUrl: "https://github.com/PrathameshTawar/translations-",
+    privateNote: "IEEE (In Preparation)",
     badge: "Research & Benchmarking",
     badgeColor: "bg-white/10 text-[#F1EEFF] border-white/20",
     caseStudy: {
-      problem: "Subword tokenizers split Indic agglutinative words into fragments, dropping Recall@5 and inflating hallucinations in cross-lingual QA.",
-      architecture: ["Indic Normalizer", "BGE-M3 Dense Encoder", "Quantized FAISS IVF", "Reranker", "Streamlit Eval Harness"],
-      hardDecision: "Used IVF-PQ quantized FAISS indexes with BGE-M3 hybrid scoring instead of brute-force flat L2 — trading <1% recall for a 42% drop in query latency on CPU.",
-      measurement: "Reproducible ablation harness across 7 Indic languages (Hindi, Marathi, Bengali, Gujarati, Kannada, Tamil, Telugu): +28% MRR, Recall@5 +22.2 vs TF-IDF, F1 +12.8, and -28.9% hallucinations.",
+      problem: "Subword tokenizers split Indic agglutinative words into fragments, dropping Recall@5 and increasing hallucinations in cross-lingual QA.",
+      architecture: ["Indic Normalizer", "IndicBERT / BGE-M3", "FAISS Index", "Reranker", "Evaluation Harness"],
+      hardDecision: "Paired dense IndicBERT/BGE-M3 embeddings with quantized FAISS indexing rather than sparse TF-IDF alone to balance semantic recall and query speed.",
+      measurement: "Benchmarked across 7 Indic languages against TF-IDF baselines: 28.9% hallucination reduction, Recall@5 +22.2, F1 +12.8, and +28% MRR.",
     },
   },
 ]
@@ -151,15 +143,22 @@ export default function FeaturedProjects() {
                     {project.badge}
                   </span>
                   <div className="flex items-center gap-2">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`GitHub repository for ${project.title}`}
-                      className="p-2 text-[#A9A1C9] hover:text-[#38A8FF] hover:bg-white/5 rounded-lg transition-colors"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                    </a>
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`GitHub repository for ${project.title}`}
+                        className="p-2 text-[#A9A1C9] hover:text-[#38A8FF] hover:bg-white/5 rounded-lg transition-colors"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                      </a>
+                    ) : project.privateNote ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0A0714] border border-[#2E2650] text-[10px] font-mono text-[#A9A1C9]">
+                        <Lock className="w-3 h-3 text-[#38A8FF]" />
+                        <span>{project.privateNote}</span>
+                      </span>
+                    ) : null}
                     {project.liveDemoUrl && (
                       <a
                         href={project.liveDemoUrl}
@@ -199,14 +198,14 @@ export default function FeaturedProjects() {
                     onClick={() => setExpandedTitle(isOpen ? null : project.title)}
                     className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] hover:border-[#38A8FF]/50 text-xs font-mono font-semibold text-[#F1EEFF] transition-colors cursor-pointer"
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <GitBranch className="w-3.5 h-3.5 text-[#38A8FF]" />
-                      <span>Case Study: Architecture, Trade-off &amp; Benchmark</span>
+                    <span className="inline-flex items-center gap-2 text-left">
+                      <GitBranch className="w-3.5 h-3.5 text-[#38A8FF] flex-shrink-0" />
+                      <span>Case Study: Architecture &amp; Measurement</span>
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#38A8FF]" />
+                      <ChevronUp className="w-4 h-4 text-[#38A8FF] flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-[#A9A1C9]" />
+                      <ChevronDown className="w-4 h-4 text-[#A9A1C9] flex-shrink-0" />
                     )}
                   </button>
 
