@@ -16,45 +16,45 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <div className="rounded-3xl bg-[#0E1F1C] border border-[#1E3531] p-8 sm:p-12 relative overflow-hidden shadow-2xl hover:border-[#2DD4BF]/40 hover:shadow-[0_0_30px_rgba(45,212,191,0.08)] transition-all duration-300">
+      <div className="rounded-3xl bg-[#141026] border border-[#2E2650] p-8 sm:p-12 relative overflow-hidden shadow-2xl hover:border-[#38A8FF]/40 hover:shadow-[0_0_30px_rgba(56,168,255,0.08)] transition-all duration-300">
         {/* Ambient subtle glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 bg-[#2DD4BF]/10 rounded-full blur-[120px]"
+          className="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 bg-[#38A8FF]/10 rounded-full blur-[120px]"
         />
 
         <div className="relative text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07110F] text-[#E6F4F1] border border-[#1E3531] text-xs font-mono font-medium mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#2DD4BF]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A0714] text-[#F1EEFF] border border-[#2E2650] text-xs font-mono font-medium mb-4 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#38A8FF]" />
             <span>Get in Touch · 07 / 07</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#E6F4F1] mb-4">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#F1EEFF] mb-4">
             Let&apos;s Build Something
           </h2>
 
-          <p className="text-[#8FB0AA] text-sm sm:text-base leading-relaxed mb-8 font-sans">
+          <p className="text-[#A9A1C9] text-sm sm:text-base leading-relaxed mb-8 font-sans">
             Have a project in mind, an engineering role to fill, or want to discuss multi-agent systems and memory sync? Drop me an email or find me on GitHub.
           </p>
 
           {/* Email action card */}
-          <div className="inline-flex flex-col sm:flex-row items-center gap-3 p-2 rounded-2xl bg-[#07110F] border border-[#1E3531] max-w-xl mx-auto mb-8 shadow-inner">
-            <div className="flex items-center gap-2 px-4 py-2 font-mono text-sm text-[#E6F4F1]">
-              <Mail className="w-4 h-4 text-[#2DD4BF]" />
+          <div className="inline-flex flex-col sm:flex-row items-center gap-3 p-2 rounded-2xl bg-[#0A0714] border border-[#2E2650] max-w-xl mx-auto mb-8 shadow-inner">
+            <div className="flex items-center gap-2 px-4 py-2 font-mono text-sm text-[#F1EEFF]">
+              <Mail className="w-4 h-4 text-[#38A8FF]" />
               <span>{email}</span>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto justify-center">
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#142926] hover:bg-[#1E3531] text-xs font-medium text-[#E6F4F1] border border-[#1E3531] hover:border-[#2DD4BF]/40 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1E1838] hover:bg-[#2E2650] text-xs font-medium text-[#F1EEFF] border border-[#2E2650] hover:border-[#38A8FF]/40 transition-colors cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#2DD4BF]" /> : <Copy className="w-3.5 h-3.5 text-[#8FB0AA]" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#38A8FF]" /> : <Copy className="w-3.5 h-3.5 text-[#A9A1C9]" />}
                 <span>{copied ? "Copied!" : "Copy"}</span>
               </button>
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E6F4F1] text-[#07110F] text-xs font-semibold shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F1EEFF] text-[#0A0714] text-xs font-semibold shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Send Email</span>
@@ -63,23 +63,23 @@ export default function ContactSection() {
           </div>
 
           {/* Social links */}
-          <div className="flex items-center justify-center gap-4 text-sm text-[#8FB0AA] font-mono">
+          <div className="flex items-center justify-center gap-4 text-sm text-[#A9A1C9] font-mono">
             <a
               href="https://github.com/PrathameshTawar"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#142926] hover:bg-[#1E3531] text-[#E6F4F1] border border-[#1E3531] hover:border-[#2DD4BF]/40 transition-colors text-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E1838] hover:bg-[#2E2650] text-[#F1EEFF] border border-[#2E2650] hover:border-[#38A8FF]/40 transition-colors text-xs"
             >
-              <GithubIcon className="w-4 h-4 text-[#2DD4BF]" />
+              <GithubIcon className="w-4 h-4 text-[#38A8FF]" />
               <span>github.com/PrathameshTawar</span>
             </a>
             <a
               href="https://www.linkedin.com/in/prathamesh-taware-39bab8288"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#142926] hover:bg-[#1E3531] text-[#E6F4F1] border border-[#1E3531] hover:border-[#2DD4BF]/40 transition-colors text-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E1838] hover:bg-[#2E2650] text-[#F1EEFF] border border-[#2E2650] hover:border-[#38A8FF]/40 transition-colors text-xs"
             >
-              <LinkedinIcon className="w-4 h-4 text-[#2DD4BF]" />
+              <LinkedinIcon className="w-4 h-4 text-[#38A8FF]" />
               <span>LinkedIn</span>
             </a>
           </div>
