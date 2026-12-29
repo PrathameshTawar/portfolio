@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-const DARK_COLORS = ["#38A8FF", "#A855F7", "#FF4D6D"]
+const DARK_COLORS = ["#00B4D8", "#A855F7", "#FF4D6D"]
 const LIGHT_COLORS = ["#0284C7", "#7E22CE", "#E11D48"]
 const NAMES = ["Claude", "GPT", "Llama"]
 
