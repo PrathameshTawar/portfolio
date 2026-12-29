@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#07110F",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,7 +50,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[#38BDF8]/25 selection:text-white">
+      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[#2DD4BF]/25 selection:text-white">
         {children}
       </body>
     </html>
