@@ -5,7 +5,6 @@ import GlassFolderShowcase from "@/components/glass-folder-showcase";
 import ExperienceResearch from "@/components/experience-research";
 import SkillsGrid from "@/components/skills-grid";
 import Achievements from "@/components/achievements";
-import InteractiveTerminal from "@/components/interactive-terminal";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 
@@ -32,9 +31,6 @@ export default function Home() {
 
       {/* Competitive Honors & Hackathons */}
       <Achievements />
-
-      {/* Interactive CLI Terminal Explorer */}
-      <InteractiveTerminal />
 
       {/* Contact Section */}
       <ContactSection />
