@@ -83,6 +83,7 @@ const INITIAL_HONOR_FILES: FolderFile[] = [
 
 export default function GlassFolderShowcase() {
   const [isAdmin, setIsAdmin] = useState(false)
+  const [isLightMode, setIsLightMode] = useState(false)
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [showAddModal, setShowAddModal] = useState(false)
   const [passcode, setPasscode] = useState("")
@@ -101,13 +102,20 @@ export default function GlassFolderShowcase() {
   const [newArt, setNewArt] = useState<ArtPreset>("aurora")
   const [newHref, setNewHref] = useState("https://github.com/PrathameshTawar")
 
-  // Load persistent admin state on client mount
+  // Load persistent admin state & sync Day/Dark mode on client mount
   useEffect(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("taware_portfolio_admin")
       if (saved === "true") {
         setIsAdmin(true)
       }
+      const syncTheme = () => {
+        setIsLightMode(document.documentElement.classList.contains("light"))
+      }
+      syncTheme()
+      const observer = new MutationObserver(syncTheme)
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+      return () => observer.disconnect()
     }
   }, [])
 
@@ -245,7 +253,7 @@ export default function GlassFolderShowcase() {
           {/* Folder 1: AI Agent Architectures (Coral/Ember Theme) */}
           <GlassFolder
             label="Agent Architectures"
-            tone="dark"
+            tone={isLightMode ? "light" : "dark"}
             art="ember"
             seed={7}
             appearDelay={0}
@@ -274,7 +282,7 @@ export default function GlassFolderShowcase() {
           {/* Folder 2: Patent & Research Papers (Cobalt/Aurora Theme) */}
           <GlassFolder
             label="Patents & Research"
-            tone="dark"
+            tone={isLightMode ? "light" : "dark"}
             art="aurora"
             seed={19}
             action="more"
@@ -309,7 +317,7 @@ export default function GlassFolderShowcase() {
           {/* Folder 3: Competitive & Podium Honors (Neon Verdant Green Theme) */}
           <GlassFolder
             label="Competitive Honors"
-            tone="dark"
+            tone={isLightMode ? "light" : "dark"}
             art="verdant"
             seed={42}
             action={isAdmin ? "add" : "none"}
