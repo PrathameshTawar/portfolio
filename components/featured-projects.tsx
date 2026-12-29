@@ -28,10 +28,10 @@ const PROJECTS: Project[] = [
     metricLabel: "p95 Orchestration Latency with LangGraph & Redis",
     stack: ["LangGraph", "FastAPI", "AWS Bedrock", "Qdrant", "Redis", "Docker"],
     note: "LangGraph StateGraph → Redis Semantic Cache → Bedrock / Claude 3.5 → Qdrant Vector DB",
-    githubUrl: "https://github.com/PrathameshTawar",
-    liveDemoUrl: "https://github.com/PrathameshTawar",
+    githubUrl: "https://github.com/PrathameshTawar/darkseid-rag",
+    liveDemoUrl: "https://github.com/PrathameshTawar/darkseid-rag",
     badge: "Core Architecture",
-    badgeColor: "bg-[#38BDF8]/10 text-[#38BDF8] border-[#38BDF8]/30",
+    badgeColor: "bg-[#2DD4BF]/10 text-[#2DD4BF] border-[#2DD4BF]/30",
   },
   {
     title: "GML Memory Protocol",
@@ -55,31 +55,33 @@ const PROJECTS: Project[] = [
     metricLabel: "National Finalist out of 800+ Teams",
     stack: ["Next.js", "TypeScript", "LangChain", "Celery", "Redis", "PostgreSQL"],
     note: "Rank 11 out of 800+ national builder teams",
-    githubUrl: "https://github.com/PrathameshTawar",
+    githubUrl: "https://github.com/PrathameshTawar/hivemind-ai",
+    liveDemoUrl: "https://github.com/PrathameshTawar/hivemind-ai",
     badge: "Hackathon Finalist",
-    badgeColor: "bg-[#38BDF8]/10 text-[#38BDF8] border-[#38BDF8]/30",
+    badgeColor: "bg-[#2DD4BF]/10 text-[#2DD4BF] border-[#2DD4BF]/30",
   },
   {
     title: "Indic-Language RAG",
     tagline: "Bilingual Retrieval for Low-Resource Dialects",
     description:
       "Standard embedding models struggle on Indic languages due to token fragmentation. I implemented a bilingual dense retrieval pipeline using BGE-M3 and quantized FAISS partitions, indexing 500+ documents with a 42% reduction in retrieval latency.",
-    metric: "+42%",
+    metric: "-42%",
     metricLabel: "Retrieval Latency Reduction & 500+ Documents",
     stack: ["HuggingFace", "PyTorch", "FAISS", "FastAPI", "BGE-M3", "Streamlit"],
     note: "+28% MRR improvement over standard multilingual baselines",
-    githubUrl: "https://github.com/PrathameshTawar",
+    githubUrl: "https://github.com/PrathameshTawar/indic-rag",
+    liveDemoUrl: "https://github.com/PrathameshTawar/translations-",
     badge: "Research & Benchmarking",
-    badgeColor: "bg-white/10 text-[#EDEDED] border-white/20",
+    badgeColor: "bg-white/10 text-[#E6F4F1] border-white/20",
   },
 ]
 
 export default function FeaturedProjects() {
   return (
     <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#1F1F1F]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#1E3531]">
         <div>
-          <div className="inline-flex items-center gap-2 text-[#38BDF8] font-mono text-xs uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 text-[#2DD4BF] font-mono text-xs uppercase tracking-wider mb-2">
             <Cpu className="w-4 h-4" />
             <span>Featured Builds · 02 / 07</span>
           </div>
@@ -87,7 +89,7 @@ export default function FeaturedProjects() {
             Projects & Real-World Execution
           </h2>
         </div>
-        <p className="mt-3 md:mt-0 text-[#737373] text-sm max-w-md font-mono">
+        <p className="mt-3 md:mt-0 text-[#8FB0AA] text-sm max-w-md font-mono">
           Real code, real benchmarks, and architecture decisions backed by quantifiable latency numbers.
         </p>
       </div>
@@ -96,7 +98,7 @@ export default function FeaturedProjects() {
         {PROJECTS.map((project) => (
           <div
             key={project.title}
-            className="group relative flex flex-col justify-between rounded-3xl bg-[#0A0A0A] border border-[#1F1F1F] p-6 sm:p-8 hover:border-[#38BDF8]/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(56,189,248,0.08)]"
+            className="group relative flex flex-col justify-between rounded-3xl bg-[#0E1F1C] border border-[#1E3531] p-6 sm:p-8 hover:border-[#2DD4BF]/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(45,212,191,0.08)]"
           >
             <div>
               {/* Header tags */}
@@ -110,7 +112,7 @@ export default function FeaturedProjects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`GitHub repository for ${project.title}`}
-                    className="p-2 text-[#737373] hover:text-[#38BDF8] hover:bg-white/5 rounded-lg transition-colors"
+                    className="p-2 text-[#8FB0AA] hover:text-[#2DD4BF] hover:bg-white/5 rounded-lg transition-colors"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
@@ -120,7 +122,7 @@ export default function FeaturedProjects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Live demo for ${project.title}`}
-                      className="p-2 text-[#737373] hover:text-[#38BDF8] hover:bg-white/5 rounded-lg transition-colors"
+                      className="p-2 text-[#8FB0AA] hover:text-[#2DD4BF] hover:bg-white/5 rounded-lg transition-colors"
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
@@ -129,36 +131,36 @@ export default function FeaturedProjects() {
               </div>
 
               {/* Title & Tagline */}
-              <h3 className="text-2xl font-bold text-[#EDEDED] mb-2 group-hover:text-white transition-colors">
+              <h3 className="text-2xl font-bold text-[#E6F4F1] mb-2 group-hover:text-white transition-colors">
                 {project.title}
               </h3>
-              <p className="text-sm font-mono text-[#38BDF8] mb-3">{project.tagline}</p>
+              <p className="text-sm font-mono text-[#2DD4BF] mb-3">{project.tagline}</p>
               <p className="text-sm text-[#A3A3A3] leading-relaxed mb-6">{project.description}</p>
 
               {/* Metric Card */}
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#050505] border border-[#1F1F1F] mb-6 hover:border-[#38BDF8]/30 transition-colors">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#07110F] border border-[#1E3531] mb-6 hover:border-[#2DD4BF]/30 transition-colors">
                 <div className="text-2xl font-extrabold tracking-tight font-mono text-white">
                   {project.metric}
                 </div>
-                <div className="text-xs text-[#737373] flex items-center gap-1.5 font-mono">
-                  <TrendingUp className="w-3.5 h-3.5 text-[#38BDF8] flex-shrink-0" />
+                <div className="text-xs text-[#8FB0AA] flex items-center gap-1.5 font-mono">
+                  <TrendingUp className="w-3.5 h-3.5 text-[#2DD4BF] flex-shrink-0" />
                   <span>{project.metricLabel}</span>
                 </div>
               </div>
 
               {/* Engineering Note */}
-              <div className="mb-6 p-3 rounded-xl bg-[#050505] border border-[#1F1F1F] font-mono text-[11px] text-[#737373] leading-tight">
-                <span className="text-[#38BDF8] font-semibold">Note: </span>
+              <div className="mb-6 p-3 rounded-xl bg-[#07110F] border border-[#1E3531] font-mono text-[11px] text-[#8FB0AA] leading-tight">
+                <span className="text-[#2DD4BF] font-semibold">Note: </span>
                 {project.note}
               </div>
             </div>
 
             {/* Tech stack badge pills */}
-            <div className="pt-4 border-t border-[#1F1F1F] flex flex-wrap gap-1.5">
+            <div className="pt-4 border-t border-[#1E3531] flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 text-xs rounded-md bg-[#141414] text-[#A3A3A3] font-mono border border-[#1F1F1F] hover:text-[#EDEDED] hover:border-[#38BDF8]/40 transition-colors"
+                  className="px-2.5 py-1 text-xs rounded-md bg-[#142926] text-[#A3A3A3] font-mono border border-[#1E3531] hover:text-[#E6F4F1] hover:border-[#2DD4BF]/40 transition-colors"
                 >
                   {tech}
                 </span>
