@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 
 const DARK_COLORS = ["#38A8FF", "#A855F7", "#FF4D6D"]
-const LIGHT_COLORS = ["#0284C7", "#7C3AED", "#E11D48"]
+const LIGHT_COLORS = ["#0284C7", "#7E22CE", "#E11D48"]
 const NAMES = ["Claude", "GPT", "Llama"]
 
 type Node = { x: number; y: number; z: number; g: number; hub: boolean }
@@ -62,7 +62,7 @@ export default function MemoryGraph() {
     const draw = () => {
       const isLight = document.documentElement.classList.contains("light")
       const COLORS = isLight ? LIGHT_COLORS : DARK_COLORS
-      const coreColor = isLight ? "#7C3AED" : "#C084FC"
+      const coreColor = isLight ? "#7E22CE" : "#C084FC"
 
       ctx.clearRect(0, 0, 560, 360)
       ctx.lineWidth = 1.5
@@ -84,7 +84,7 @@ export default function MemoryGraph() {
         dot(n.p.x, n.p.y, (n.hub ? 10 : 4.5) * n.p.s, COLORS[n.g])
         if (n.hub) {
           ctx.fillStyle = COLORS[n.g]
-          ctx.fillText(NAMES[n.g], n.p.x, n.p.y - 18)
+          ctx.fillText(NAMES[n.g], n.p.x, n.p.y + (n.g === 2 ? 28 : -18))
         }
       })
       dot(core.x, core.y, 17, coreColor)
