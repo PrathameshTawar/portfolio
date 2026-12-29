@@ -25,9 +25,9 @@ const ACHIEVEMENTS: Achievement[] = [
   },
   {
     title: "Build & Grow AI 2.0",
-    subtitle: "National Hackathon",
+    subtitle: "National Hackathon (Team)",
     metric: "Rank 11",
-    description: "Finished 11th out of 800+ builder teams nationwide with Hive Mind AI, our distributed multi-agent root cause analysis engine.",
+    description: "Our team finished 11th out of 800+ builder teams nationwide with Hive Mind AI, where I designed the media pipeline.",
     icon: <Award className="w-5 h-5 text-[#A855F7]" />,
     accentBorder: "hover:border-[#A855F7]/70 hover:shadow-[0_12px_35px_rgba(168,85,247,0.14)]",
     metricColor: "text-[#C084FC]",
