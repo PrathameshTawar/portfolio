@@ -69,7 +69,7 @@ export default function SkillsGrid() {
         <div>
           <div className="inline-flex items-center gap-2 text-[#38A8FF] font-mono text-xs uppercase tracking-wider mb-2">
             <Layers className="w-4 h-4" />
-            <span>Tech Stack · 05 / 07</span>
+            <span>Tech Stack</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight jjk-gradient-text">
             Skills & Everyday Toolkit
