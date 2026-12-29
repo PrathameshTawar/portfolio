@@ -54,7 +54,6 @@ export default function Navbar() {
 
         {/* Center floating capsule nav bar */}
         <nav className="hidden lg:flex items-center gap-1.5 bg-[#141026]/90 border border-[#2E2650] rounded-full px-3 py-1 shadow-lg shadow-black/60">
-          <span className="text-[11px] font-mono text-[#38A8FF] font-bold px-2">01 <span className="text-[#A9A1C9]">/ 07</span></span>
           {navLinks.map((link) => {
             const isActive = activeSection === link.id
             return (
