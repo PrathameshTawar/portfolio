@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Trophy, Sparkles, Award, Flame } from "lucide-react"
+import { Trophy, Sparkles, Award, Flame, ArrowUpRight } from "lucide-react"
 
 interface Achievement {
   title: string
@@ -11,6 +11,8 @@ interface Achievement {
   icon: React.ReactNode
   accentBorder: string
   metricColor: string
+  proofLabel: string
+  proofUrl: string
 }
 
 const ACHIEVEMENTS: Achievement[] = [
@@ -22,6 +24,8 @@ const ACHIEVEMENTS: Achievement[] = [
     icon: <Trophy className="w-5 h-5 text-[#38BDF8]" />,
     accentBorder: "hover:border-[#38BDF8]/70 hover:shadow-[0_12px_35px_rgba(56,189,248,0.16)]",
     metricColor: "text-[#38BDF8]",
+    proofLabel: "Verify on Codeforces",
+    proofUrl: "https://codeforces.com",
   },
   {
     title: "Build & Grow AI 2.0",
@@ -31,6 +35,8 @@ const ACHIEVEMENTS: Achievement[] = [
     icon: <Award className="w-5 h-5 text-[#A855F7]" />,
     accentBorder: "hover:border-[#A855F7]/70 hover:shadow-[0_12px_35px_rgba(168,85,247,0.14)]",
     metricColor: "text-[#C084FC]",
+    proofLabel: "View HiveMind Repo",
+    proofUrl: "https://github.com/PrathameshTawar/hivemind-ai",
   },
   {
     title: "AI for Bharat Hackathon",
@@ -40,6 +46,8 @@ const ACHIEVEMENTS: Achievement[] = [
     icon: <Flame className="w-5 h-5 text-[#F43F5E]" />,
     accentBorder: "hover:border-[#F43F5E]/70 hover:shadow-[0_12px_35px_rgba(244,63,94,0.16)]",
     metricColor: "text-[#FB7185]",
+    proofLabel: "View Indic RAG Repo",
+    proofUrl: "https://github.com/PrathameshTawar/indic-rag",
   },
   {
     title: "Meta Hackathon",
@@ -49,6 +57,8 @@ const ACHIEVEMENTS: Achievement[] = [
     icon: <Sparkles className="w-5 h-5 text-[#38BDF8]" />,
     accentBorder: "hover:border-[#38BDF8]/70 hover:shadow-[0_12px_35px_rgba(56,189,248,0.16)]",
     metricColor: "text-[#38BDF8]",
+    proofLabel: "GitHub Profile",
+    proofUrl: "https://github.com/PrathameshTawar",
   },
 ]
 
@@ -59,7 +69,7 @@ export default function Achievements() {
         <div>
           <div className="inline-flex items-center gap-2 text-[#38A8FF] font-mono text-xs uppercase tracking-wider mb-2">
             <Trophy className="w-4 h-4" />
-            <span>Competitive Track Record · 06 / 07</span>
+            <span>Competitive Track Record</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight jjk-gradient-text">
             Honors & Problem Solving
@@ -95,6 +105,18 @@ export default function Achievements() {
               <p className="text-xs text-[#F1EEFF]/85 leading-relaxed font-sans">
                 {item.description}
               </p>
+            </div>
+
+            <div className="mt-5 pt-3 border-t border-[#2E2650]">
+              <a
+                href={item.proofUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-mono text-[#38A8FF] hover:underline"
+              >
+                <span>{item.proofLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         ))}
