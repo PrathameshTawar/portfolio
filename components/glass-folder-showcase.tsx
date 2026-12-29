@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import GlassFolder, { FolderFile } from "@/components/ui/glass-folder-cards"
-import { Sparkles } from "lucide-react"
+import { Sparkles, ArrowUpRight } from "lucide-react"
 
 const AGENT_FILES: FolderFile[] = [
   {
@@ -81,8 +82,18 @@ const HONOR_FILES: FolderFile[] = [
   },
 ]
 
+const FALLBACK_PROJECT_FILES: FolderFile[] = [
+  { name: "First GitHub Repo", meta: "Chronological #01", art: "glacier", href: "/projects" },
+  { name: "SwarmIQ", meta: "225 Passing Tests", art: "aurora", href: "/projects" },
+  { name: "Monarch", meta: "LangGraph + MCP", art: "dusk", href: "/projects" },
+  { name: "All Repositories", meta: "Live GitHub Sync", art: "ember", href: "/projects" },
+]
+
 export default function GlassFolderShowcase() {
+  const router = useRouter()
   const [isLightMode, setIsLightMode] = useState(false)
+  const [repoCount, setRepoCount] = useState<number | null>(null)
+  const [projectFiles, setProjectFiles] = useState<FolderFile[]>(FALLBACK_PROJECT_FILES)
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -93,6 +104,32 @@ export default function GlassFolderShowcase() {
       const observer = new MutationObserver(syncTheme)
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
       return () => observer.disconnect()
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch("https://api.github.com/users/PrathameshTawar/repos?per_page=100&sort=created&direction=asc", {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Array<{ name: string; language: string | null; html_url: string; created_at: string }> | null) => {
+        if (!active || !Array.isArray(data) || data.length === 0) return
+        setRepoCount(data.length)
+        const sample = [data[0], ...data.slice(-3)].slice(0, 4)
+        const arts = ["glacier", "aurora", "dusk", "ember"] as const
+        setProjectFiles(
+          sample.map((repo, idx) => ({
+            name: repo.name,
+            meta: repo.language || new Date(repo.created_at).getFullYear().toString(),
+            art: arts[idx % arts.length],
+            href: repo.html_url,
+          }))
+        )
+      })
+      .catch(() => {})
+    return () => {
+      active = false
     }
   }, [])
 
@@ -126,11 +163,11 @@ export default function GlassFolderShowcase() {
             Interactive Proof-of-Work Vault
           </h2>
           <p className="text-[#A9A1C9] text-sm sm:text-base leading-relaxed font-mono">
-            Tangible proof is better than static bullet points. Explore live system architectures, patent specifications, and competitive benchmarks inside these physical frosted-glass folders.
+            Tangible proof is better than static bullet points. Explore live system architectures, patent specifications, competitive benchmarks, and your full chronological GitHub archive.
           </p>
         </div>
 
-        {/* 3 Glass Folders */}
+        {/* 3 Glass Folders above */}
         <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-12 gap-y-16 items-end justify-items-center">
           <GlassFolder
             label="Agent Architectures"
@@ -149,7 +186,7 @@ export default function GlassFolderShowcase() {
             seed={19}
             action="none"
             labelPlacement="top-left"
-            appearDelay={140}
+            appearDelay={120}
             files={PATENT_FILES}
           />
 
@@ -160,9 +197,44 @@ export default function GlassFolderShowcase() {
             seed={42}
             action="none"
             labelPlacement="top-right"
-            appearDelay={280}
+            appearDelay={240}
             files={HONOR_FILES}
           />
+        </div>
+
+        {/* Projects GlassFolder centered below — clicking opens /projects */}
+        <div className="mt-16 flex justify-center">
+          <div
+            onClickCapture={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              router.push("/projects")
+            }}
+            onKeyDownCapture={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                e.stopPropagation()
+                router.push("/projects")
+              }
+            }}
+            className="cursor-pointer group flex flex-col items-center"
+            title="Open full chronological GitHub projects archive"
+          >
+            <GlassFolder
+              label="Projects"
+              meta={repoCount !== null ? `${repoCount} GitHub repos · Live` : "All GitHub repos · Live"}
+              tone={isLightMode ? "light" : "dark"}
+              art="glacier"
+              seed={88}
+              action="none"
+              appearDelay={360}
+              files={projectFiles}
+            />
+            <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-mono text-[#38A8FF] group-hover:underline">
+              <span>Open Full Timeline</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
         </div>
       </div>
     </section>
