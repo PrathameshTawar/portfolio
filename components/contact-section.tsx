@@ -26,7 +26,7 @@ export default function ContactSection() {
         <div className="relative text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A0714] text-[#F1EEFF] border border-[#2E2650] text-xs font-mono font-medium mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#38A8FF]" />
-            <span>Get in Touch · 07 / 07</span>
+            <span>Get in Touch</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#F1EEFF] mb-4">
