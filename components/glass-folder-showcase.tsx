@@ -7,14 +7,15 @@ import { Sparkles, ArrowUpRight } from "lucide-react"
 
 const AGENT_FILES: FolderFile[] = [
   {
-    name: "DARKSEID Engine",
-    meta: "LangGraph · -35% Latency",
+    name: "DARKSEID UI",
+    meta: "Team · Frontend & AI",
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
   },
   {
-    name: "StateGraph Spec",
-    meta: "Python · Deterministic",
+    name: "Hive Mind Media",
+    meta: "Team · Media Pipeline",
     art: "dusk",
+    href: "https://github.com/Sahas2711/AI-Media-OS-HiveMind",
   },
   {
     name: "Redis Cache Layer",
@@ -36,6 +37,7 @@ const PATENT_FILES: FolderFile[] = [
   {
     name: "Indic RAG Paper",
     meta: "IEEE ICONAT/ICCCNT",
+    href: "https://github.com/PrathameshTawar/translations-",
   },
   {
     name: "Attention Sync Matrix",
@@ -45,6 +47,7 @@ const PATENT_FILES: FolderFile[] = [
   {
     name: "BGE-M3 Benchmark",
     meta: "MRR +28% vs Baseline",
+    href: "https://github.com/PrathameshTawar/translations-",
   },
 ]
 
@@ -56,8 +59,9 @@ const HONOR_FILES: FolderFile[] = [
   },
   {
     name: "Build & Grow AI",
-    meta: "Rank 11 / 800+ Teams",
+    meta: "Team · Rank 11 / 800+",
     art: "ember",
+    href: "https://github.com/Sahas2711/AI-Media-OS-HiveMind",
   },
   {
     name: "AI for Bharat",
