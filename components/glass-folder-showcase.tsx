@@ -82,6 +82,20 @@ const HONOR_FILES: FolderFile[] = [
   },
 ]
 
+const EXCLUDED_REPOS = new Set([
+  "et",
+  "vs-extention",
+  "open",
+  "wind-",
+  "cursor-",
+  "open-testing-",
+  "cursor-testing",
+  "wind-testing-",
+  "winding-",
+  "codex-",
+  "claude-",
+])
+
 const FALLBACK_PROJECT_FILES: FolderFile[] = [
   { name: "First GitHub Repo", meta: "Chronological #01", art: "glacier", href: "/projects" },
   { name: "SwarmIQ", meta: "225 Passing Tests", art: "aurora", href: "/projects" },
@@ -115,8 +129,10 @@ export default function GlassFolderShowcase() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data: Array<{ name: string; language: string | null; html_url: string; created_at: string }> | null) => {
         if (!active || !Array.isArray(data) || data.length === 0) return
-        setRepoCount(data.length)
-        const sample = [data[0], ...data.slice(-3)].slice(0, 4)
+        const filtered = data.filter((r) => !EXCLUDED_REPOS.has(r.name))
+        if (filtered.length === 0) return
+        setRepoCount(filtered.length)
+        const sample = [filtered[0], ...filtered.slice(-3)].slice(0, 4)
         const arts = ["glacier", "aurora", "dusk", "ember"] as const
         setProjectFiles(
           sample.map((repo, idx) => ({
@@ -155,7 +171,7 @@ export default function GlassFolderShowcase() {
           <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141026] text-[#F1EEFF] border border-[#2E2650] text-xs font-mono font-medium shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#38A8FF]" />
-              <span>Interactive Living Artifacts · 03 / 07</span>
+              <span>Interactive Living Artifacts</span>
             </div>
           </div>
 
