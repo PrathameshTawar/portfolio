@@ -50,7 +50,7 @@ const COMMAND_OUTPUTS: Record<string, string[]> = {
   contact: [
     "Email: tawareprathamesh1010@gmail.com",
     "GitHub: https://github.com/PrathameshTawar",
-    "LinkedIn: https://linkedin.com",
+    "LinkedIn: https://www.linkedin.com/in/prathamesh-taware-39bab8288",
   ],
   sudo: [
     "Nice try, but you're not in the sudoers file. This incident will be reported.",
@@ -105,34 +105,34 @@ export default function InteractiveTerminal() {
 
   return (
     <section id="terminal" className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <div className="rounded-2xl bg-[#050505] border border-[#1F1F1F] shadow-2xl overflow-hidden hover:border-[#38BDF8]/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.06)] transition-all duration-300">
+      <div className="rounded-2xl bg-[#07110F] border border-[#1E3531] shadow-2xl overflow-hidden hover:border-[#2DD4BF]/40 hover:shadow-[0_0_30px_rgba(45,212,191,0.06)] transition-all duration-300">
         {/* Terminal Title Bar */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#0A0A0A] border-b border-[#1F1F1F]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#0E1F1C] border-b border-[#1E3531]">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#1F1F1F] border border-white/10 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#1F1F1F] border border-white/10 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#1F1F1F] border border-white/10 inline-block" />
-            <span className="ml-2 font-mono text-xs text-[#EDEDED] flex items-center gap-1.5">
-              <TerminalIcon className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
+            <span className="ml-2 font-mono text-xs text-[#E6F4F1] flex items-center gap-1.5">
+              <TerminalIcon className="w-3.5 h-3.5 text-[#2DD4BF]" />
               <span>prathamesh@workstation:~ (zsh)</span>
             </span>
           </div>
-          <span className="font-mono text-[10px] text-[#737373] uppercase tracking-widest hidden sm:inline-block">
+          <span className="font-mono text-[10px] text-[#8FB0AA] uppercase tracking-widest hidden sm:inline-block">
             UTF-8 · ZSH
           </span>
         </div>
 
         {/* Output Screen */}
-        <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-2 text-[#EDEDED] selection:bg-[#38BDF8]/30">
+        <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-2 text-[#E6F4F1] selection:bg-[#2DD4BF]/30">
           {history.map((entry, index) => (
             <div
               key={index}
               className={`${
                 entry.type === "input"
-                  ? "text-[#38BDF8] font-semibold"
+                  ? "text-[#2DD4BF] font-semibold"
                   : entry.type === "system"
-                  ? "text-[#737373]"
-                  : "text-[#EDEDED] leading-relaxed"
+                  ? "text-[#8FB0AA]"
+                  : "text-[#E6F4F1] leading-relaxed"
               }`}
             >
               {entry.text}
@@ -144,9 +144,9 @@ export default function InteractiveTerminal() {
         {/* Input Form */}
         <form
           onSubmit={handleCommand}
-          className="flex items-center gap-2 px-4 py-3 bg-[#0A0A0A] border-t border-[#1F1F1F]"
+          className="flex items-center gap-2 px-4 py-3 bg-[#0E1F1C] border-t border-[#1E3531]"
         >
-          <span className="font-mono text-xs text-[#38BDF8] font-semibold flex items-center gap-1">
+          <span className="font-mono text-xs text-[#2DD4BF] font-semibold flex items-center gap-1">
             <span>visitor@tawar-box:~$</span>
           </span>
           <input
@@ -155,12 +155,12 @@ export default function InteractiveTerminal() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type 'help', 'whoami', 'projects', or 'skills'..."
             aria-label="Terminal command input"
-            className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-[#EDEDED] focus:outline-none placeholder:text-[#737373]"
+            className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-[#E6F4F1] focus:outline-none placeholder:text-[#8FB0AA]"
           />
           <button
             type="submit"
             aria-label="Send command"
-            className="p-1.5 rounded-md bg-[#38BDF8] text-[#050505] hover:bg-[#0284c7] transition-all cursor-pointer font-bold"
+            className="p-1.5 rounded-md bg-[#2DD4BF] text-[#07110F] hover:bg-[#0F766E] transition-all cursor-pointer font-bold"
           >
             <CornerDownLeft className="w-3.5 h-3.5" />
           </button>
