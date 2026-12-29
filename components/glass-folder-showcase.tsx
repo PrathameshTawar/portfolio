@@ -8,26 +8,22 @@ import { Sparkles, ArrowUpRight } from "lucide-react"
 const AGENT_FILES: FolderFile[] = [
   {
     name: "DARKSEID Engine",
-    meta: "LangGraph · p95 -35%",
+    meta: "LangGraph · -35% Latency",
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80",
-    href: "https://github.com/PrathameshTawar/darkseid-rag",
   },
   {
     name: "StateGraph Spec",
-    meta: "Python · 12 Nodes",
+    meta: "Python · Deterministic",
     art: "dusk",
-    href: "https://github.com/PrathameshTawar/darkseid-rag",
   },
   {
     name: "Redis Cache Layer",
-    meta: "Cosine Sim >= 0.94",
-    href: "https://github.com/PrathameshTawar/darkseid-rag",
+    meta: "Semantic Caching",
   },
   {
     name: "Bedrock Streaming",
-    meta: "FastAPI SSE · 120ms TTFT",
+    meta: "FastAPI SSE",
     art: "aurora",
-    href: "https://github.com/PrathameshTawar/darkseid-rag",
   },
 ]
 
@@ -36,23 +32,19 @@ const PATENT_FILES: FolderFile[] = [
     name: "GML Memory Protocol",
     meta: "Patent Filed · Cross-LLM",
     image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80",
-    href: "https://github.com/PrathameshTawar/portfolio",
   },
   {
     name: "Indic RAG Paper",
     meta: "IEEE ICONAT/ICCCNT",
-    href: "https://github.com/PrathameshTawar/indic-rag",
   },
   {
     name: "Attention Sync Matrix",
     meta: "Protobuf · 99.4% Recall",
     art: "glacier",
-    href: "https://github.com/PrathameshTawar/portfolio",
   },
   {
     name: "BGE-M3 Benchmark",
-    meta: "MRR +28% vs Vanilla",
-    href: "https://github.com/PrathameshTawar/translations-",
+    meta: "MRR +28% vs Baseline",
   },
 ]
 
@@ -61,24 +53,20 @@ const HONOR_FILES: FolderFile[] = [
     name: "Codeforces Expert",
     meta: "1650+ Max Rating",
     image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=600&auto=format&fit=crop&q=80",
-    href: "https://github.com/PrathameshTawar",
   },
   {
     name: "Build & Grow AI",
     meta: "Rank 11 / 800+ Teams",
     art: "ember",
-    href: "https://github.com/PrathameshTawar/hivemind-ai",
   },
   {
     name: "AI for Bharat",
     meta: "Semifinalist · Vernacular AI",
-    href: "https://github.com/PrathameshTawar/hivemind-ai",
   },
   {
     name: "Meta Hackathon",
     meta: "Top 0.5% · India Rank 2",
     art: "dusk",
-    href: "https://github.com/PrathameshTawar",
   },
 ]
 
