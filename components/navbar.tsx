@@ -44,18 +44,18 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Top brand header bar matching hyper-minimalist design */}
-      <div className="w-full bg-[#07110F]/90 backdrop-blur-md border-b border-[#1E3531] flex items-center justify-between px-4 sm:px-8 py-2">
+      <div className="w-full bg-[#0A0714]/90 backdrop-blur-md border-b border-[#2E2650] flex items-center justify-between px-4 sm:px-8 py-2">
         {/* Top-left primary accent badge */}
         <a
           href="#"
-          className="inline-flex items-center px-4 py-1.5 rounded-br-2xl rounded-tl-lg bg-white text-[#07110F] font-black text-sm tracking-widest shadow-sm hover:bg-[#E6F4F1] transition-all"
+          className="inline-flex items-center px-4 py-1.5 rounded-br-2xl rounded-tl-lg bg-white text-[#0A0714] font-black text-sm tracking-widest shadow-sm hover:bg-[#F1EEFF] transition-all"
         >
           <span>PORTFOLIO®</span>
         </a>
 
         {/* Center floating capsule nav bar */}
-        <nav className="hidden lg:flex items-center gap-1.5 bg-[#0E1F1C]/90 border border-[#1E3531] rounded-full px-3 py-1 shadow-lg shadow-black/60">
-          <span className="text-[11px] font-mono text-[#2DD4BF] font-bold px-2">01 <span className="text-[#8FB0AA]">/ 07</span></span>
+        <nav className="hidden lg:flex items-center gap-1.5 bg-[#141026]/90 border border-[#2E2650] rounded-full px-3 py-1 shadow-lg shadow-black/60">
+          <span className="text-[11px] font-mono text-[#38A8FF] font-bold px-2">01 <span className="text-[#A9A1C9]">/ 07</span></span>
           {navLinks.map((link) => {
             const isActive = activeSection === link.id
             return (
@@ -65,8 +65,8 @@ export default function Navbar() {
                 onClick={() => setActiveSection(link.id)}
                 className={`px-3 py-1 text-xs font-mono tracking-wider font-semibold rounded-full transition-all ${
                   isActive
-                    ? "bg-white text-[#07110F] shadow-sm"
-                    : "text-[#8FB0AA] hover:text-[#E6F4F1] hover:bg-white/5"
+                    ? "bg-white text-[#0A0714] shadow-sm"
+                    : "text-[#A9A1C9] hover:text-[#F1EEFF] hover:bg-white/5"
                 }`}
               >
                 {link.name}
@@ -78,19 +78,19 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
             title={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
-            className="ml-1 p-1.5 rounded-full text-[#8FB0AA] hover:text-[#E6F4F1] hover:bg-white/10 transition-colors cursor-pointer"
+            className="ml-1 p-1.5 rounded-full text-[#A9A1C9] hover:text-[#F1EEFF] hover:bg-white/10 transition-colors cursor-pointer"
           >
             {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
         </nav>
 
         {/* Top-right engineering tags */}
-        <div className="hidden sm:flex items-center gap-3 text-xs font-mono text-[#8FB0AA]">
-          <span className="hover:text-[#2DD4BF] transition-colors cursor-default">AI ORCHESTRATION</span>
-          <span className="text-[#1E3531]">|</span>
-          <span className="hover:text-[#E6F4F1] transition-colors cursor-default">DISTRIBUTED SYSTEMS</span>
-          <span className="text-[#1E3531]">|</span>
-          <span className="hover:text-[#2DD4BF] transition-colors cursor-default">FULL-STACK</span>
+        <div className="hidden sm:flex items-center gap-3 text-xs font-mono text-[#A9A1C9]">
+          <span className="hover:text-[#38A8FF] transition-colors cursor-default">AI ORCHESTRATION</span>
+          <span className="text-[#2E2650]">|</span>
+          <span className="hover:text-[#F1EEFF] transition-colors cursor-default">DISTRIBUTED SYSTEMS</span>
+          <span className="text-[#2E2650]">|</span>
+          <span className="hover:text-[#38A8FF] transition-colors cursor-default">FULL-STACK</span>
         </div>
 
         {/* Mobile menu button */}
@@ -99,14 +99,14 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
-            className="p-1.5 rounded-lg bg-[#0E1F1C] border border-[#1E3531] text-[#E6F4F1] cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#141026] border border-[#2E2650] text-[#F1EEFF] cursor-pointer"
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded-lg bg-[#0E1F1C] border border-[#1E3531] text-[#E6F4F1]"
+            className="p-1.5 rounded-lg bg-[#141026] border border-[#2E2650] text-[#F1EEFF]"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -116,7 +116,7 @@ export default function Navbar() {
 
       {/* Mobile nav modal */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#07110F]/95 backdrop-blur-xl border-b border-[#1E3531] px-6 py-5 space-y-2">
+        <div className="lg:hidden bg-[#0A0714]/95 backdrop-blur-xl border-b border-[#2E2650] px-6 py-5 space-y-2">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -125,18 +125,18 @@ export default function Navbar() {
                 setActiveSection(link.id)
                 setMobileMenuOpen(false)
               }}
-              className="block px-3 py-2 text-sm font-mono font-medium text-[#8FB0AA] hover:text-[#E6F4F1] hover:bg-white/5 rounded-lg"
+              className="block px-3 py-2 text-sm font-mono font-medium text-[#A9A1C9] hover:text-[#F1EEFF] hover:bg-white/5 rounded-lg"
             >
               {link.name}
             </a>
           ))}
-          <div className="pt-4 border-t border-[#1E3531] flex items-center justify-between">
+          <div className="pt-4 border-t border-[#2E2650] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <a href="https://github.com/PrathameshTawar" target="_blank" rel="noopener noreferrer" className="p-2 text-[#8FB0AA] hover:text-[#E6F4F1]">
+              <a href="https://github.com/PrathameshTawar" target="_blank" rel="noopener noreferrer" className="p-2 text-[#A9A1C9] hover:text-[#F1EEFF]">
                 <GithubIcon className="w-4 h-4" />
               </a>
-              <a href="mailto:tawareprathamesh1010@gmail.com" className="p-2 text-[#8FB0AA] hover:text-[#E6F4F1]">
-                <span className="text-xs font-mono text-[#2DD4BF]">tawareprathamesh1010@gmail.com</span>
+              <a href="mailto:tawareprathamesh1010@gmail.com" className="p-2 text-[#A9A1C9] hover:text-[#F1EEFF]">
+                <span className="text-xs font-mono text-[#38A8FF]">tawareprathamesh1010@gmail.com</span>
               </a>
             </div>
           </div>
