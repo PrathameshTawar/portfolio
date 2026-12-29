@@ -24,6 +24,20 @@ interface GitHubRepo {
   fork: boolean
 }
 
+const EXCLUDED_REPOS = new Set([
+  "et",
+  "vs-extention",
+  "open",
+  "wind-",
+  "cursor-",
+  "open-testing-",
+  "cursor-testing",
+  "wind-testing-",
+  "winding-",
+  "codex-",
+  "claude-",
+])
+
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
     year: "numeric",
@@ -60,9 +74,10 @@ export default function ProjectsArchivePage() {
         page += 1
       }
 
-      // Strictly sort chronologically by created_at ascending (first project -> latest)
-      all.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
-      setRepos(all)
+      // Exclude unwanted repos and sort chronologically by created_at ascending (first project -> latest)
+      const visible = all.filter((r) => !EXCLUDED_REPOS.has(r.name))
+      visible.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+      setRepos(visible)
       setLastSynced(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }))
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load repositories from GitHub")
