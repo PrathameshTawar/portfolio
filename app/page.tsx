@@ -11,7 +11,7 @@ import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-[#2DD4BF]/25 selection:text-white">
+    <main className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-[#38A8FF]/25 selection:text-white">
       {/* Navigation */}
       <Navbar />
 
