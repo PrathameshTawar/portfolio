@@ -1,21 +1,35 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Menu, X, Moon, Sparkles, Terminal } from "lucide-react"
+import { Menu, X, Moon, Sun, Sparkles, Terminal } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("cover")
+  const [theme, setTheme] = useState<"dark" | "light">("dark")
 
   useEffect(() => {
+    const isLight = document.documentElement.classList.contains("light")
+    setTheme(isLight ? "light" : "dark")
     const handleScroll = () => {
       setScrolled(window.scrollY > 20)
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark"
+    setTheme(next)
+    document.documentElement.classList.remove("dark", "light")
+    document.documentElement.classList.add(next)
+    document.documentElement.style.colorScheme = next
+    try {
+      localStorage.setItem("portfolio-theme", next)
+    } catch {}
+  }
 
   const navLinks = [
     { id: "cover", name: "COVER", href: "#hero" },
@@ -59,9 +73,15 @@ export default function Navbar() {
               </a>
             )
           })}
-          <div className="pl-1 text-[#737373] hover:text-[#EDEDED] cursor-pointer p-1">
-            <Moon className="w-3.5 h-3.5" />
-          </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
+            title={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
+            className="ml-1 p-1.5 rounded-full text-[#737373] hover:text-[#EDEDED] hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
         </nav>
 
         {/* Top-right engineering tags */}
@@ -74,7 +94,15 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex lg:hidden">
+        <div className="flex lg:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
+            className="p-1.5 rounded-lg bg-[#0A0A0A] border border-[#1F1F1F] text-[#EDEDED] cursor-pointer"
+          >
+            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
