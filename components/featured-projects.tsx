@@ -1,13 +1,13 @@
 "use client"
 
 import React, { useState } from "react"
-import { ArrowUpRight, TrendingUp, Cpu, ChevronDown, ChevronUp, GitBranch, Lock } from "lucide-react"
+import { ArrowUpRight, TrendingUp, Cpu, ChevronDown, ChevronUp, GitBranch, Lock, Users } from "lucide-react"
 import { GithubIcon } from "@/components/icons"
 
 interface CaseStudy {
   problem: string
   architecture: string[]
-  hardDecision: string
+  myRole: string
   measurement: string
 }
 
@@ -29,27 +29,27 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     title: "DARKSEID",
-    tagline: "LangGraph Multi-Agent Runtime with Semantic Caching",
+    tagline: "LangGraph Multi-Agent Runtime (Team Project)",
     description:
-      "Standard multi-agent chains suffer from high tail latency and redundant token costs on semantically similar queries. DARKSEID runs deterministic agent state machines with a Redis semantic cache, reducing end-to-end latency by 35%.",
-    metric: "-35%",
-    metricLabel: "Latency Reduction Across 500+ Documents",
-    stack: ["LangGraph", "FastAPI", "AWS Bedrock", "Qdrant", "Redis", "Docker"],
-    privateNote: "Private Repo",
-    badge: "Core Architecture",
+      "A multi-agent RAG runtime built with LangGraph, FastAPI, AWS Bedrock, and Qdrant. My role: built the frontend and contributed to AI integrations.",
+    metric: "Team",
+    metricLabel: "Frontend & AI Integrations",
+    stack: ["LangGraph", "FastAPI", "AWS Bedrock", "Qdrant", "React", "TypeScript"],
+    privateNote: "Team project · Private repo",
+    badge: "Team Project",
     badgeColor: "bg-[#38A8FF]/10 text-[#38A8FF] border-[#38A8FF]/30",
     caseStudy: {
-      problem: "Multi-hop RAG agents re-executed full retrieval and LLM chains even on semantically repeated queries, increasing response latency.",
-      architecture: ["FastAPI SSE", "Redis Semantic Cache", "LangGraph StateGraph", "Qdrant Vector DB", "AWS Bedrock"],
-      hardDecision: "Added a strict semantic cache lookup before graph execution with namespace isolation so cached hits return without risking cross-tenant context leakage.",
-      measurement: "Measured end-to-end response latency against the uncached baseline across a 500+ document corpus (-35% orchestration latency, -42% retrieval latency).",
+      problem: "Multi-agent RAG workflows need a responsive UI to stream intermediate agent steps and inspect retrieved sources clearly.",
+      architecture: ["Frontend UI", "FastAPI Backend", "LangGraph Runtime", "Qdrant Vector DB", "AWS Bedrock"],
+      myRole: "Contributor — built the frontend interface and contributed to AI integrations.",
+      measurement: "Shipped as a collaborative team project supporting 500+ documents.",
     },
   },
   {
     title: "GML Memory Protocol",
     tagline: "Cross-Vendor LLM Context Synchronization",
     description:
-      "Switching between models (OpenAI, Anthropic, Gemini) typically loses conversation history or forces expensive raw context re-ingestion. This patent-filed protocol normalizes episodic memory into compact Protobuf vectors with 99.4% context recall parity.",
+      "Switching between models (OpenAI, Anthropic, Gemini) typically loses conversation history or forces raw context re-ingestion. This patent-filed protocol normalizes episodic memory into compact Protobuf vectors with 99.4% context recall parity.",
     metric: "99.4%",
     metricLabel: "Context Recall Parity Across Model Families",
     stack: ["Python", "pgvector", "FastAPI", "OpenAI SDK", "Anthropic API", "Protobuf"],
@@ -59,43 +59,45 @@ const PROJECTS: Project[] = [
     caseStudy: {
       problem: "Provider-specific message schemas and prompt formats lock agent state to one vendor, causing context drift when routing across models.",
       architecture: ["Model Adapter", "Episodic Extractor", "Protobuf Vectorizer", "pgvector Store", "Cross-Vendor Hydrator"],
-      hardDecision: "Serialized canonical context into typed Protobuf embeddings rather than raw JSON chat logs so state transfers cleanly across OpenAI, Anthropic, and Gemini.",
+      myRole: "Inventor — designed and benchmarked the Protobuf memory normalization layer.",
       measurement: "Evaluated multi-turn handoffs across model families by scoring factual entity and intent recall before and after model switches (99.4% parity).",
     },
   },
   {
     title: "Hive Mind AI",
-    tagline: "Distributed Multi-Agent Diagnostics",
+    tagline: "AI Media OS & Multi-Agent System (Team Project)",
     description:
-      "Built for Build & Grow AI 2.0 (Rank 11 / 800+ teams). A distributed multi-agent system that ingests cloud error logs, runs concurrent root-cause hypotheses through debate agents, and surfaces traced diagnostics.",
+      "Our team placed 11th out of 800+ teams at Build & Grow AI 2.0. My role: designed the media pipeline.",
     metric: "Rank 11",
-    metricLabel: "National Finalist out of 800+ Teams",
-    stack: ["Next.js", "TypeScript", "LangChain", "Celery", "Redis", "PostgreSQL"],
-    privateNote: "Hackathon Build",
-    badge: "Hackathon Finalist",
+    metricLabel: "Team Finalist out of 800+ Teams",
+    stack: ["Next.js", "TypeScript", "LangChain", "AWS Lambda", "AWS Bedrock", "Redis"],
+    githubUrl: "https://github.com/Sahas2711/AI-Media-OS-HiveMind",
+    liveDemoUrl: "https://github.com/Sahas2711/AI-Media-OS-HiveMind#readme",
+    badge: "Team · Rank 11 / 800+",
     badgeColor: "bg-[#38A8FF]/10 text-[#38A8FF] border-[#38A8FF]/30",
     caseStudy: {
-      problem: "Single-agent log analyzers hallucinate root causes when correlating cascading microservice failures across traces and deployment logs.",
-      architecture: ["Log Ingestor", "Celery Worker Pool", "Debate Agents (LangChain)", "Evidence Scorer", "Next.js Dashboard"],
-      hardDecision: "Bounded agent debate rounds with mandatory log-line citations instead of open-ended loops to keep latency predictable and prevent unsupported guesses.",
-      measurement: "Evaluated on multi-service failure scenarios and ranked 11th out of 800+ teams at Build & Grow AI 2.0.",
+      problem: "Coordinating media ingestion, processing, and multi-agent workflows across serverless cloud steps without bottlenecks.",
+      architecture: ["Media Pipeline", "AWS Lambda", "AWS Bedrock", "Multi-Agent Orchestration", "Next.js UI"],
+      myRole: "Contributor — designed the media pipeline for the team's AI Media OS.",
+      measurement: "Our team placed 11th out of 800+ national builder teams at Build & Grow AI 2.0.",
     },
   },
   {
     title: "Indic-Language RAG",
     tagline: "Bilingual Retrieval for Low-Resource Dialects",
     description:
-      "Standard embedding models degrade on Indic scripts due to token fragmentation. Implemented a bilingual dense retrieval pipeline using IndicBERT / BGE-M3 and FAISS across 7 Indic languages with -42% retrieval latency.",
+      "Standard embedding models degrade on Indic scripts due to token fragmentation. Built a bilingual dense retrieval and translation pipeline using IndicBERT / BGE-M3 and FAISS across 7 Indic languages with -42% retrieval latency.",
     metric: "-42%",
     metricLabel: "Retrieval Latency & +28% MRR Across 7 Languages",
-    stack: ["HuggingFace", "PyTorch", "FAISS", "FastAPI", "BGE-M3", "Streamlit"],
-    privateNote: "IEEE (In Preparation)",
+    stack: ["HuggingFace", "PyTorch", "FAISS", "Flask", "React", "BGE-M3"],
+    githubUrl: "https://github.com/PrathameshTawar/translations-",
+    liveDemoUrl: "https://github.com/PrathameshTawar/translations-",
     badge: "Research & Benchmarking",
     badgeColor: "bg-white/10 text-[#F1EEFF] border-white/20",
     caseStudy: {
       problem: "Subword tokenizers split Indic agglutinative words into fragments, dropping Recall@5 and increasing hallucinations in cross-lingual QA.",
-      architecture: ["Indic Normalizer", "IndicBERT / BGE-M3", "FAISS Index", "Reranker", "Evaluation Harness"],
-      hardDecision: "Paired dense IndicBERT/BGE-M3 embeddings with quantized FAISS indexing rather than sparse TF-IDF alone to balance semantic recall and query speed.",
+      architecture: ["Indic Normalizer", "IndicBERT / BGE-M3", "FAISS Index", "Flask API", "React UI"],
+      myRole: "Lead Author & Builder — implemented the 7-language FAISS retrieval pipeline and benchmark harness.",
       measurement: "Benchmarked across 7 Indic languages against TF-IDF baselines: 28.9% hallucination reduction, Recall@5 +22.2, F1 +12.8, and +28% MRR.",
     },
   },
@@ -117,7 +119,7 @@ export default function FeaturedProjects() {
           </h2>
         </div>
         <p className="mt-3 md:mt-0 text-[#A9A1C9] text-sm max-w-md font-mono">
-          Problem, architecture, hard engineering decisions, and how each metric was measured.
+          Problem, architecture, my exact role, and how results were measured.
         </p>
       </div>
 
@@ -155,7 +157,11 @@ export default function FeaturedProjects() {
                       </a>
                     ) : project.privateNote ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0A0714] border border-[#2E2650] text-[10px] font-mono text-[#A9A1C9]">
-                        <Lock className="w-3 h-3 text-[#38A8FF]" />
+                        {project.privateNote.includes("Team") ? (
+                          <Users className="w-3 h-3 text-[#38A8FF]" />
+                        ) : (
+                          <Lock className="w-3 h-3 text-[#38A8FF]" />
+                        )}
                         <span>{project.privateNote}</span>
                       </span>
                     ) : null}
@@ -164,7 +170,7 @@ export default function FeaturedProjects() {
                         href={project.liveDemoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Documentation & benchmark for ${project.title}`}
+                        aria-label={`Documentation & repo for ${project.title}`}
                         className="p-2 text-[#A9A1C9] hover:text-[#38A8FF] hover:bg-white/5 rounded-lg transition-colors"
                       >
                         <ArrowUpRight className="w-4 h-4" />
@@ -200,7 +206,7 @@ export default function FeaturedProjects() {
                   >
                     <span className="inline-flex items-center gap-2 text-left">
                       <GitBranch className="w-3.5 h-3.5 text-[#38A8FF] flex-shrink-0" />
-                      <span>Case Study: Architecture &amp; Measurement</span>
+                      <span>Case Study: Role, Architecture &amp; Measurement</span>
                     </span>
                     {isOpen ? (
                       <ChevronUp className="w-4 h-4 text-[#38A8FF] flex-shrink-0" />
@@ -235,12 +241,12 @@ export default function FeaturedProjects() {
                       </div>
 
                       <div>
-                        <span className="font-mono font-bold text-[#38A8FF] uppercase tracking-wider text-[10px]">Hard Decision: </span>
-                        <span className="text-[#C9C2E6]">{project.caseStudy.hardDecision}</span>
+                        <span className="font-mono font-bold text-[#38A8FF] uppercase tracking-wider text-[10px]">My Role: </span>
+                        <span className="text-[#C9C2E6]">{project.caseStudy.myRole}</span>
                       </div>
 
                       <div>
-                        <span className="font-mono font-bold text-[#38A8FF] uppercase tracking-wider text-[10px]">How Measured: </span>
+                        <span className="font-mono font-bold text-[#38A8FF] uppercase tracking-wider text-[10px]">Result: </span>
                         <span className="text-[#C9C2E6]">{project.caseStudy.measurement}</span>
                       </div>
                     </div>
