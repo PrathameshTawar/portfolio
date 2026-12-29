@@ -71,7 +71,7 @@ export default function ExperienceResearch() {
         <div>
           <div className="inline-flex items-center gap-2 text-[#38A8FF] font-mono text-xs uppercase tracking-wider mb-2">
             <Briefcase className="w-4 h-4" />
-            <span>Track Record · 04 / 07</span>
+            <span>Track Record</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight jjk-gradient-text">
             Experience, Patents & Research
