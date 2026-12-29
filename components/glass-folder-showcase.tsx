@@ -97,35 +97,35 @@ export default function GlassFolderShowcase() {
   }, [])
 
   return (
-    <section id="proof-of-work" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#07110F]">
+    <section id="proof-of-work" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#0A0714]">
       {/* Background subtle grid pattern */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: "radial-gradient(#E6F4F1 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(#F1EEFF 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#2DD4BF]/5 rounded-full blur-[140px] opacity-60"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[#38A8FF]/5 rounded-full blur-[140px] opacity-60"
       />
 
       <div className="relative max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E1F1C] text-[#E6F4F1] border border-[#1E3531] text-xs font-mono font-medium shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#2DD4BF]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141026] text-[#F1EEFF] border border-[#2E2650] text-xs font-mono font-medium shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#38A8FF]" />
               <span>Interactive Living Artifacts · 03 / 07</span>
             </div>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#E6F4F1] mb-4">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#F1EEFF] mb-4">
             Interactive Proof-of-Work Vault
           </h2>
-          <p className="text-[#8FB0AA] text-sm sm:text-base leading-relaxed font-mono">
+          <p className="text-[#A9A1C9] text-sm sm:text-base leading-relaxed font-mono">
             Tangible proof is better than static bullet points. Explore live system architectures, patent specifications, and competitive benchmarks inside these physical frosted-glass folders.
           </p>
         </div>
