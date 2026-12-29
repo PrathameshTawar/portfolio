@@ -57,7 +57,7 @@ html {
 
 html.light {
   color-scheme: light;
-  --background: 210 40% 98%;        /* #F8FAFC - crisp alabaster canvas */
+  --background: 210 36% 96%;        /* #F1F5F9 - soft professional cool-grey canvas */
   --foreground: 222 47% 11%;        /* #0F172A - deep slate ink */
   --card: 0 0% 100%;                /* #FFFFFF - elevated white card */
   --card-foreground: 222 47% 11%;
@@ -107,19 +107,20 @@ html.light .text-stroke-thick {
    DAY MODE (html.light) SURFACE & CONTRAST OVERRIDES
    ========================================================= */
 html.light [class*="bg-[#0A0714]"] {
-  background-color: #F8FAFC !important;
+  background-color: #F1F5F9 !important;
 }
 
 html.light header > div[class*="bg-[#0A0714]"] {
-  background-color: rgba(248, 250, 252, 0.88) !important;
+  background-color: rgba(241, 245, 249, 0.9) !important;
 }
 
 html.light [class*="bg-[#141026]"] {
-  background-color: #FFFFFF !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F7 100%) !important;
+  box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08) !important;
 }
 
 html.light nav[class*="bg-[#141026]"] {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
   box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.12) !important;
 }
 
