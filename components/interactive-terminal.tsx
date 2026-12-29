@@ -69,16 +69,22 @@ export default function InteractiveTerminal() {
     },
   ])
   const [input, setInput] = useState("")
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const scrollBoxRef = useRef<HTMLDivElement>(null)
+  const hasInteractedRef = useRef(false)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
+    if (!hasInteractedRef.current) return
+    const el = scrollBoxRef.current
+    if (el) {
+      el.scrollTop = el.scrollHeight
+    }
   }, [history])
 
   const handleCommand = (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = input.trim().toLowerCase()
     if (!trimmed) return
+    hasInteractedRef.current = true
 
     if (trimmed === "clear") {
       setHistory([])
@@ -105,48 +111,47 @@ export default function InteractiveTerminal() {
 
   return (
     <section id="terminal" className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <div className="rounded-2xl bg-[#07110F] border border-[#1E3531] shadow-2xl overflow-hidden hover:border-[#2DD4BF]/40 hover:shadow-[0_0_30px_rgba(45,212,191,0.06)] transition-all duration-300">
+      <div className="rounded-2xl bg-[#0A0714] border border-[#2E2650] shadow-2xl overflow-hidden hover:border-[#38A8FF]/40 hover:shadow-[0_0_30px_rgba(56,168,255,0.06)] transition-all duration-300">
         {/* Terminal Title Bar */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#0E1F1C] border-b border-[#1E3531]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#141026] border-b border-[#2E2650]">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#1E3531] border border-white/10 inline-block" />
-            <span className="ml-2 font-mono text-xs text-[#E6F4F1] flex items-center gap-1.5">
-              <TerminalIcon className="w-3.5 h-3.5 text-[#2DD4BF]" />
+            <span className="w-3 h-3 rounded-full bg-[#2E2650] border border-white/10 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#2E2650] border border-white/10 inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#2E2650] border border-white/10 inline-block" />
+            <span className="ml-2 font-mono text-xs text-[#F1EEFF] flex items-center gap-1.5">
+              <TerminalIcon className="w-3.5 h-3.5 text-[#38A8FF]" />
               <span>prathamesh@workstation:~ (zsh)</span>
             </span>
           </div>
-          <span className="font-mono text-[10px] text-[#8FB0AA] uppercase tracking-widest hidden sm:inline-block">
+          <span className="font-mono text-[10px] text-[#A9A1C9] uppercase tracking-widest hidden sm:inline-block">
             UTF-8 · ZSH
           </span>
         </div>
 
         {/* Output Screen */}
-        <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-2 text-[#E6F4F1] selection:bg-[#2DD4BF]/30">
+        <div ref={scrollBoxRef} className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-2 text-[#F1EEFF] selection:bg-[#38A8FF]/30">
           {history.map((entry, index) => (
             <div
               key={index}
               className={`${
                 entry.type === "input"
-                  ? "text-[#2DD4BF] font-semibold"
+                  ? "text-[#38A8FF] font-semibold"
                   : entry.type === "system"
-                  ? "text-[#8FB0AA]"
-                  : "text-[#E6F4F1] leading-relaxed"
+                  ? "text-[#A9A1C9]"
+                  : "text-[#F1EEFF] leading-relaxed"
               }`}
             >
               {entry.text}
             </div>
           ))}
-          <div ref={bottomRef} />
         </div>
 
         {/* Input Form */}
         <form
           onSubmit={handleCommand}
-          className="flex items-center gap-2 px-4 py-3 bg-[#0E1F1C] border-t border-[#1E3531]"
+          className="flex items-center gap-2 px-4 py-3 bg-[#141026] border-t border-[#2E2650]"
         >
-          <span className="font-mono text-xs text-[#2DD4BF] font-semibold flex items-center gap-1">
+          <span className="font-mono text-xs text-[#38A8FF] font-semibold flex items-center gap-1">
             <span>visitor@tawar-box:~$</span>
           </span>
           <input
@@ -155,12 +160,12 @@ export default function InteractiveTerminal() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type 'help', 'whoami', 'projects', or 'skills'..."
             aria-label="Terminal command input"
-            className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-[#E6F4F1] focus:outline-none placeholder:text-[#8FB0AA]"
+            className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-[#F1EEFF] focus:outline-none placeholder:text-[#A9A1C9]"
           />
           <button
             type="submit"
             aria-label="Send command"
-            className="p-1.5 rounded-md bg-[#2DD4BF] text-[#07110F] hover:bg-[#0F766E] transition-all cursor-pointer font-bold"
+            className="p-1.5 rounded-md bg-[#38A8FF] text-[#0A0714] hover:bg-[#2563EB] transition-all cursor-pointer font-bold"
           >
             <CornerDownLeft className="w-3.5 h-3.5" />
           </button>
