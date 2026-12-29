@@ -54,7 +54,7 @@ export default function Hero() {
     if (!resumeOpen) return
     const timer = setInterval(() => {
       setActiveSpotIdx((prev) => (prev + 1) % RESUME_HOTSPOTS.length)
-    }, 4500)
+    }, 14500)
     return () => clearInterval(timer)
   }, [resumeOpen])
 
