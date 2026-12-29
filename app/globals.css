@@ -17,6 +17,7 @@
     --accent: 271 91% 65%;          /* #A855F7 - JJK Purple */
     --accent-foreground: 250 100% 97%;
     --coral: 349 100% 65%;          /* #FF4D6D - JJK Red */
+    --bonnie: 190 100% 42%;         /* #00B4D8 - Bonnie Blue */
     --yellow: 48 96% 53%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -259,10 +260,10 @@ html.light ::-webkit-scrollbar-thumb:hover {
   animation: gradient-shift 5s ease infinite;
 }
 
-/* ===== Blue / purple / red JJK theme ===== */
+/* ===== Blue / Bonnie Blue / Purple / Red theme ===== */
 .jjk-text,
 .jjk-gradient-text {
-  background: linear-gradient(90deg, #38A8FF, #A855F7 50%, #FF4D6D);
+  background: linear-gradient(90deg, #00B4D8 0%, #38A8FF 32%, #A855F7 68%, #FF4D6D 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
@@ -270,7 +271,7 @@ html.light ::-webkit-scrollbar-thumb:hover {
 
 html.light .jjk-text,
 html.light .jjk-gradient-text {
-  background: linear-gradient(90deg, #2563EB, #7C3AED 50%, #E11D48);
+  background: linear-gradient(90deg, #0284C7 0%, #2563EB 32%, #7E22CE 68%, #E11D48 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
@@ -279,6 +280,7 @@ html.light .jjk-gradient-text {
 html:not(.light) body {
   background-image:
     radial-gradient(ellipse 60% 40% at 0% 10%, rgba(56,168,255,.16), transparent),
+    radial-gradient(ellipse 50% 35% at 78% 14%, rgba(0,180,216,.15), transparent),
     radial-gradient(ellipse 60% 40% at 100% 45%, rgba(168,85,247,.18), transparent),
     radial-gradient(ellipse 60% 40% at 10% 90%, rgba(255,77,109,.14), transparent);
 }
@@ -286,7 +288,7 @@ html:not(.light) body {
 html:not(.light) :is(#hero, #proof-of-work) { background-color: transparent; }
 
 #projects h2, #experience h2, #skills h2, #honors h2, #proof-of-work h2, #contact h2 {
-  background: linear-gradient(90deg, #38A8FF, #A855F7 50%, #FF4D6D);
+  background: linear-gradient(90deg, #00B4D8 0%, #38A8FF 32%, #A855F7 68%, #FF4D6D 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
@@ -300,7 +302,7 @@ html.light #skills h2,
 html.light #honors h2,
 html.light #proof-of-work h2,
 html.light #contact h2 {
-  background: linear-gradient(90deg, #2563EB, #7C3AED 50%, #E11D48);
+  background: linear-gradient(90deg, #0284C7 0%, #2563EB 32%, #7E22CE 68%, #E11D48 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
