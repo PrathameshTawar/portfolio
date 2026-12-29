@@ -69,7 +69,11 @@ export default function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-1/4 w-[420px] h-[320px] bg-[#A855F7]/12 rounded-full blur-[140px] animate-float-slow [animation-delay:2s]"
+        className="pointer-events-none absolute top-24 right-1/4 w-[420px] h-[320px] bg-[#00B4D8]/16 rounded-full blur-[140px] animate-float-slow [animation-delay:1.5s]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-1/3 w-[360px] h-[280px] bg-[#A855F7]/12 rounded-full blur-[140px] animate-float-slow [animation-delay:2.5s]"
       />
       <div
         aria-hidden="true"
@@ -117,9 +121,9 @@ export default function Hero() {
                 <a
                   href="/Prathamesh_Taware_Resume.pdf"
                   download="Prathamesh_Taware_Resume.pdf"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E1838] hover:bg-[#2E2650] text-[#F1EEFF] font-semibold text-xs sm:text-sm border border-[#38A8FF]/40 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E1838] hover:bg-[#2E2650] text-[#F1EEFF] font-semibold text-xs sm:text-sm border border-[#00B4D8]/50 hover:border-[#00B4D8] shadow-[0_0_20px_rgba(0,180,216,0.16)] transition-all"
                 >
-                  <Download className="w-4 h-4 text-[#38A8FF]" />
+                  <Download className="w-4 h-4 text-[#00B4D8]" />
                   <span>Download resume</span>
                 </a>
 
