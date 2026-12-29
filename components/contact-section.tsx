@@ -38,10 +38,10 @@ export default function ContactSection() {
           </p>
 
           {/* Email action card */}
-          <div className="inline-flex flex-col sm:flex-row items-center gap-3 p-2 rounded-2xl bg-[#0A0714] border border-[#2E2650] max-w-xl mx-auto mb-8 shadow-inner">
-            <div className="flex items-center gap-2 px-4 py-2 font-mono text-sm text-[#F1EEFF]">
-              <Mail className="w-4 h-4 text-[#38A8FF]" />
-              <span>{email}</span>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#0A0714] border border-[#2E2650] w-full max-w-xl mx-auto mb-8 shadow-inner">
+            <div className="flex items-center gap-2 px-3 py-2 font-mono text-xs sm:text-sm text-[#F1EEFF] min-w-0 max-w-full">
+              <Mail className="w-4 h-4 text-[#38A8FF] flex-shrink-0" />
+              <span className="truncate sm:overflow-visible">{email}</span>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto justify-center">
               <button
@@ -63,7 +63,7 @@ export default function ContactSection() {
           </div>
 
           {/* Social links */}
-          <div className="flex items-center justify-center gap-4 text-sm text-[#A9A1C9] font-mono">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm text-[#A9A1C9] font-mono">
             <a
               href="https://github.com/PrathameshTawar"
               target="_blank"
