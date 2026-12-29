@@ -32,13 +32,12 @@ export default function Navbar() {
   }
 
   const navLinks = [
-    { id: "cover", name: "COVER", href: "#hero" },
-    { id: "projects", name: "PROJECTS", href: "#projects" },
-    { id: "vault", name: "VAULT", href: "#proof-of-work" },
-    { id: "experience", name: "WORK", href: "#experience" },
-    { id: "skills", name: "STACK", href: "#skills" },
-    { id: "terminal", name: "CLI", href: "#terminal" },
-    { id: "contact", name: "CONTACT", href: "#contact" },
+    { id: "cover", name: "COVER", href: "/#hero" },
+    { id: "projects", name: "PROJECTS", href: "/projects" },
+    { id: "vault", name: "VAULT", href: "/#proof-of-work" },
+    { id: "experience", name: "WORK", href: "/#experience" },
+    { id: "skills", name: "STACK", href: "/#skills" },
+    { id: "contact", name: "CONTACT", href: "/#contact" },
   ]
 
   return (
