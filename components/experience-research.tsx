@@ -67,30 +67,36 @@ const TIMELINE: ExperienceItem[] = [
 export default function ExperienceResearch() {
   return (
     <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#1E3531]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#2E2650]">
         <div>
-          <div className="inline-flex items-center gap-2 text-[#2DD4BF] font-mono text-xs uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 text-[#38A8FF] font-mono text-xs uppercase tracking-wider mb-2">
             <Briefcase className="w-4 h-4" />
             <span>Track Record · 04 / 07</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#E6F4F1]">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight jjk-gradient-text">
             Experience, Patents & Research
           </h2>
         </div>
-        <p className="mt-3 md:mt-0 text-[#8FB0AA] text-sm max-w-md font-mono">
+        <p className="mt-3 md:mt-0 text-[#A9A1C9] text-sm max-w-md font-mono">
           Production software engineering, patent-backed LLM systems research, and algorithmic benchmarks.
         </p>
       </div>
 
-      <div className="relative border-l-2 border-[#1E3531] ml-4 sm:ml-6 space-y-12">
+      <div className="relative border-l-2 border-[#2E2650] ml-4 sm:ml-6 space-y-12">
         {TIMELINE.map((item, index) => {
           const isPatent = item.type === "patent"
           const isResearch = item.type === "research"
+          const jjkCards = [
+            "hover:border-[#38BDF8]/70 hover:shadow-[0_12px_35px_rgba(56,189,248,0.14)]",
+            "hover:border-[#A855F7]/70 hover:shadow-[0_12px_35px_rgba(168,85,247,0.14)]",
+            "hover:border-[#F43F5E]/70 hover:shadow-[0_12px_35px_rgba(244,63,94,0.14)]",
+          ]
+          const jjkCardHover = jjkCards[index % jjkCards.length]
 
           return (
             <div key={item.title + index} className="relative pl-6 sm:pl-8 group">
               {/* Timeline marker icon */}
-              <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-[#0E1F1C] border-2 border-[#1E3531] text-[#2DD4BF] group-hover:border-[#2DD4BF]/60 group-hover:shadow-[0_0_15px_rgba(45,212,191,0.25)] flex items-center justify-center transition-all group-hover:scale-110">
+              <div className="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-[#141026] border-2 border-[#2E2650] text-[#38A8FF] group-hover:border-[#38A8FF]/60 group-hover:shadow-[0_0_15px_rgba(56,168,255,0.25)] flex items-center justify-center transition-all group-hover:scale-110">
                 {isPatent ? (
                   <Award className="w-3.5 h-3.5" />
                 ) : isResearch ? (
@@ -101,12 +107,12 @@ export default function ExperienceResearch() {
               </div>
 
               {/* Content card */}
-              <div className="p-6 sm:p-7 rounded-3xl bg-[#0E1F1C] border border-[#1E3531] hover:border-[#2DD4BF]/50 hover:shadow-[0_0_25px_rgba(45,212,191,0.08)] transition-all duration-300">
+              <div className={`card-joy p-6 sm:p-7 rounded-3xl bg-[#141026] border border-[#2E2650] ${jjkCardHover}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                  <h3 className="text-xl font-bold text-[#E6F4F1] group-hover:text-[#2DD4BF] transition-colors">
+                  <h3 className="text-xl font-bold text-[#F1EEFF] group-hover:text-[#38A8FF] transition-colors">
                     {item.title}
                   </h3>
-                  <div className="flex items-center gap-3 text-xs text-[#8FB0AA] font-mono">
+                  <div className="flex items-center gap-3 text-xs text-[#A9A1C9] font-mono">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {item.period}
@@ -120,24 +126,24 @@ export default function ExperienceResearch() {
                   </div>
                 </div>
 
-                <div className="text-sm font-semibold mb-4 text-[#2DD4BF] font-mono">
+                <div className="text-sm font-semibold mb-4 text-[#38A8FF] font-mono">
                   {item.organization}
                 </div>
 
                 <ul className="space-y-2 mb-5">
                   {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="text-sm text-[#E6F4F1]/90 flex items-start gap-2.5 leading-relaxed font-sans">
-                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2 bg-[#2DD4BF]" />
+                    <li key={bIdx} className="text-sm text-[#F1EEFF]/90 flex items-start gap-2.5 leading-relaxed font-sans">
+                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2 bg-[#38A8FF]" />
                       <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-[#1E3531]">
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-[#2E2650]">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs px-2.5 py-0.5 rounded-md bg-[#142926] text-[#E6F4F1] font-mono border border-[#1E3531] hover:border-[#2DD4BF]/40 transition-colors"
+                      className="text-xs px-2.5 py-0.5 rounded-md bg-[#1E1838] text-[#F1EEFF] font-mono border border-[#2E2650] hover:border-[#38A8FF]/40 transition-colors"
                     >
                       {tag}
                     </span>
