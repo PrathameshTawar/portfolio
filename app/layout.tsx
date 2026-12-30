@@ -50,7 +50,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[#38A8FF]/25 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-background text-foreground antialiased selection:bg-[#38A8FF]/25 selection:text-white"
+      >
         {children}
       </body>
     </html>
