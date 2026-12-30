@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Menu, X, Moon, Sun, Sparkles, Terminal } from "lucide-react"
-import { GithubIcon, LinkedinIcon } from "@/components/icons"
+import { Menu, X } from "lucide-react"
+import { GithubIcon } from "@/components/icons"
+import NinjaThemeToggle from "@/components/ninja-theme-toggle"
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -71,15 +72,9 @@ export default function Navbar() {
               </a>
             )
           })}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
-            title={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
-            className="ml-1 p-1.5 rounded-full text-[#A9A1C9] hover:text-[#F1EEFF] hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          </button>
+          <div className="ml-1.5">
+            <NinjaThemeToggle theme={theme} onToggle={toggleTheme} />
+          </div>
         </nav>
 
         {/* Top-right engineering tags */}
@@ -93,14 +88,7 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <div className="flex lg:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to Day Mode" : "Switch to Dark Mode"}
-            className="p-1.5 rounded-lg bg-[#141026] border border-[#2E2650] text-[#F1EEFF] cursor-pointer"
-          >
-            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+          <NinjaThemeToggle theme={theme} onToggle={toggleTheme} compact />
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
