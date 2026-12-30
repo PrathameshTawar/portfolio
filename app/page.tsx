@@ -1,6 +1,5 @@
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-import PartnerVision from "@/components/partner-vision";
 import FeaturedProjects from "@/components/featured-projects";
 import GlassFolderShowcase from "@/components/glass-folder-showcase";
 import ExperienceResearch from "@/components/experience-research";
@@ -17,9 +16,6 @@ export default function Home() {
 
       {/* Hero Section */}
       <Hero />
-
-      {/* What Working Together Brings */}
-      <PartnerVision />
 
       {/* Featured Production Architectures */}
       <FeaturedProjects />
