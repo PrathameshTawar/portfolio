@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
-import { Mail, Copy, Check, Send, Sparkles, Phone, FolderGit2, FileText, Link2 } from "lucide-react"
+import { Mail, Copy, Check, Send, Sparkles, FolderGit2, FileText } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 
 export default function ContactSection() {
@@ -41,10 +41,10 @@ export default function ContactSection() {
             </p>
 
             {/* Email action card */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-2.5 rounded-2xl bg-[#0A0714] border border-[#2E2650] w-full max-w-xl mx-auto lg:mx-0 shadow-inner">
+            <div className="flex flex-wrap items-center justify-center gap-3 p-2.5 rounded-2xl bg-[#0A0714] border border-[#2E2650] w-full max-w-xl mx-auto lg:mx-0 shadow-inner">
               <div className="flex items-center gap-2 px-3 py-2 font-mono text-xs sm:text-sm text-[#F1EEFF] min-w-0 max-w-full">
                 <Mail className="w-4 h-4 text-[#00B4D8] flex-shrink-0" />
-                <span className="truncate sm:overflow-visible">{email}</span>
+                <span className="break-all">{email}</span>
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto justify-center flex-shrink-0">
                 <button
@@ -66,9 +66,9 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right: Interactive Connect Hub (inspired by friend's CV) */}
+          {/* Right: Interactive Connect Hub */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center">
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-sm">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-sm">
               <a
                 href="https://www.linkedin.com/in/prathamesh-taware-39bab8288"
                 target="_blank"
@@ -80,11 +80,13 @@ export default function ContactSection() {
               </a>
 
               <a
-                href="tel:+918208199820"
+                href="https://github.com/PrathameshTawar"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="card-joy flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl bg-[#0A0714] border border-[#2E2650] hover:border-[#00B4D8] text-xs font-mono text-[#F1EEFF]"
               >
-                <Phone className="w-5 h-5 text-[#00B4D8]" />
-                <span>Phone</span>
+                <GithubIcon className="w-5 h-5 text-[#00B4D8]" />
+                <span>GitHub</span>
               </a>
 
               <a
@@ -102,21 +104,6 @@ export default function ContactSection() {
                 <FolderGit2 className="w-5 h-5 text-[#FF4D6D]" />
                 <span>Projects</span>
               </Link>
-
-              <div className="flex flex-col items-center justify-center gap-1 p-4 rounded-2xl bg-gradient-to-br from-[#00B4D8] via-[#A855F7] to-[#FF4D6D] text-white font-mono text-xs font-bold shadow-[0_0_25px_rgba(168,85,247,0.35)]">
-                <Link2 className="w-5 h-5" />
-                <span>Connect</span>
-              </div>
-
-              <a
-                href="https://github.com/PrathameshTawar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card-joy flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl bg-[#0A0714] border border-[#2E2650] hover:border-[#38A8FF] text-xs font-mono text-[#F1EEFF]"
-              >
-                <GithubIcon className="w-5 h-5 text-[#38A8FF]" />
-                <span>GitHub</span>
-              </a>
             </div>
 
             <a
