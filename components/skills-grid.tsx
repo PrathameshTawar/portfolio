@@ -66,24 +66,6 @@ const CATEGORIES: SkillCategory[] = [
   },
 ]
 
-const MARQUEE_ITEMS = [
-  "Python",
-  "TypeScript",
-  "LangGraph",
-  "FastAPI",
-  "Next.js",
-  "React",
-  "AWS Bedrock",
-  "PostgreSQL",
-  "pgvector",
-  "Qdrant",
-  "Redis",
-  "FAISS",
-  "Docker",
-  "C++",
-  "PyTorch",
-]
-
 export default function SkillsGrid() {
   const [activeTab, setActiveTab] = useState<string>("all")
 
@@ -91,7 +73,7 @@ export default function SkillsGrid() {
     activeTab === "all" ? CATEGORIES : CATEGORIES.filter((c) => c.id === activeTab)
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="skills" className="w-full min-w-0 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b border-[#2E2650]">
         <div>
           <div className="inline-flex items-center gap-2 text-[#38A8FF] font-mono text-xs uppercase tracking-wider mb-2">
@@ -105,20 +87,6 @@ export default function SkillsGrid() {
         <p className="mt-3 md:mt-0 text-[#A9A1C9] text-sm max-w-md font-mono">
           Instant filterable stack — no extra scrolling needed.
         </p>
-      </div>
-
-      {/* Smooth GPU Marquee Ribbon (inspired by friend's CV) */}
-      <div className="mb-8 overflow-hidden rounded-2xl bg-[#141026] border border-[#2E2650] py-3">
-        <div className="animate-marquee flex items-center gap-3 px-3">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((tech, i) => (
-            <span
-              key={`${tech}-${i}`}
-              className="px-3.5 py-1.5 rounded-xl bg-[#0A0714] border border-[#2E2650] font-mono text-xs text-[#F1EEFF] whitespace-nowrap"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
       </div>
 
       {/* Interactive Category Filter Pills */}
