@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { ArrowRight, Download, Maximize2, X, ChevronRight, Mail, Phone } from "lucide-react"
+import { ArrowRight, Download, Maximize2, X, ChevronRight, Mail } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 import MemoryGraph from "@/components/memory-graph"
 
@@ -114,23 +114,11 @@ export default function Hero() {
             >
               <GithubIcon className="w-4 h-4" />
             </a>
-            <a
-              href="tel:+918208199820"
-              aria-label="Phone"
-              title="+91 8208199820"
-              className="p-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] text-[#A9A1C9] hover:text-[#FF4D6D] hover:border-[#FF4D6D] hover:scale-110 transition-all"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
           </div>
 
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Greeting, Name (largest text), clear 1-line pitch, and primary CTAs */}
+            {/* Left: Name (largest text), clear 1-line pitch, and primary CTAs */}
             <div className="lg:col-span-7 min-w-0">
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-[#00B4D8] mb-2">
-                <span>Hello 👋</span>
-                <span className="text-[#A9A1C9]">· Let&apos;s build something extraordinary</span>
-              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.05]">
                 <span className="text-[#F1EEFF]">Prathamesh</span>
                 <span className="jjk-text">Taware</span>
