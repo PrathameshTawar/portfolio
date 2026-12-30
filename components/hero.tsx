@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { ArrowRight, Download, Maximize2, X, ChevronRight } from "lucide-react"
+import { ArrowRight, Download, Maximize2, X, ChevronRight, Mail, Phone } from "lucide-react"
+import { GithubIcon, LinkedinIcon } from "@/components/icons"
 import MemoryGraph from "@/components/memory-graph"
 
 interface ResumeHotspot {
@@ -82,10 +83,54 @@ export default function Hero() {
 
       {/* Main hero card container */}
       <div className="relative max-w-6xl mx-auto w-full rounded-3xl bg-[#141026]/90 backdrop-blur-md border border-[#2E2650] shadow-2xl shadow-black/80 overflow-hidden">
-        <div className="p-6 sm:p-10 lg:p-14 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Name (largest text), clear 1-line pitch, and primary CTAs */}
+        <div className="p-6 sm:p-10 lg:p-14 relative flex flex-col md:flex-row gap-6 lg:gap-10 items-stretch">
+          {/* Left Vertical Quick-Connect Rail (inspired by friend's CV) */}
+          <div className="flex md:flex-col items-center justify-center gap-3 md:pr-6 md:border-r border-[#2E2650]">
+            <a
+              href="https://www.linkedin.com/in/prathamesh-taware-39bab8288"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="p-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] text-[#A9A1C9] hover:text-[#38A8FF] hover:border-[#38A8FF] hover:scale-110 transition-all"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:tawareprathamesh1010@gmail.com"
+              aria-label="Email"
+              title="tawareprathamesh1010@gmail.com"
+              className="p-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] text-[#A9A1C9] hover:text-[#00B4D8] hover:border-[#00B4D8] hover:scale-110 transition-all"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+            <a
+              href="https://github.com/PrathameshTawar"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              className="p-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] text-[#A9A1C9] hover:text-[#A855F7] hover:border-[#A855F7] hover:scale-110 transition-all"
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="tel:+918208199820"
+              aria-label="Phone"
+              title="+91 8208199820"
+              className="p-2.5 rounded-xl bg-[#0A0714] border border-[#2E2650] text-[#A9A1C9] hover:text-[#FF4D6D] hover:border-[#FF4D6D] hover:scale-110 transition-all"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left: Greeting, Name (largest text), clear 1-line pitch, and primary CTAs */}
             <div className="lg:col-span-7 min-w-0">
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-[#00B4D8] mb-2">
+                <span>Hello 👋</span>
+                <span className="text-[#A9A1C9]">· Let&apos;s build something extraordinary</span>
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-[1.05]">
                 <span className="text-[#F1EEFF]">Prathamesh</span>
                 <span className="jjk-text">Taware</span>
