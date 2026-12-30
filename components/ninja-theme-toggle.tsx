@@ -60,6 +60,57 @@ function makeShards(w: number, h: number): Shard[] {
   return shards
 }
 
+function drawSlashArc(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  startAng: number,
+  endAng: number,
+  color: string,
+  alpha: number
+) {
+  if (alpha <= 0) return
+  ctx.save()
+  ctx.globalAlpha = alpha
+  ctx.strokeStyle = color
+  ctx.shadowColor = color
+  ctx.shadowBlur = 8
+  ctx.lineWidth = 2.4
+  ctx.lineCap = "round"
+  ctx.beginPath()
+  ctx.arc(cx, cy, radius, startAng, endAng)
+  ctx.stroke()
+
+  // Inner bright core
+  ctx.strokeStyle = "#FFFFFF"
+  ctx.lineWidth = 1.1
+  ctx.beginPath()
+  ctx.arc(cx, cy, radius, startAng + 0.15, endAng - 0.1)
+  ctx.stroke()
+  ctx.restore()
+}
+
+function drawSparks(ctx: CanvasRenderingContext2D, cx: number, cy: number, phase: number, alpha: number) {
+  if (alpha <= 0) return
+  ctx.save()
+  ctx.globalAlpha = alpha
+  ctx.strokeStyle = "#FFFFFF"
+  ctx.shadowColor = "#FACC15"
+  ctx.shadowBlur = 6
+  ctx.lineWidth = 1.5
+  for (let i = 0; i < 7; i++) {
+    const ang = (i / 7) * Math.PI * 2 + phase
+    const r1 = 2.5
+    const r2 = 8.5 + (i % 2) * 3
+    ctx.beginPath()
+    ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1)
+    ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2)
+    ctx.stroke()
+  }
+  ctx.restore()
+}
+
 function drawNinja(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -185,7 +236,7 @@ export default function NinjaThemeToggle({ theme, onToggle, compact = false }: N
     let petals: Petal[] = []
     let shards: Shard[] = []
     const start = performance.now()
-    const duration = animating === "to-night" ? 1250 : animating === "to-day" ? 1150 : 0
+    const duration = animating === "to-night" ? 1650 : animating === "to-day" ? 1650 : 0
 
     if (animating === "to-night") {
       petals = Array.from({ length: 28 }, () => ({
@@ -340,28 +391,28 @@ export default function NinjaThemeToggle({ theme, onToggle, compact = false }: N
       const elapsed = now - start
       const p = Math.min(1, elapsed / duration)
 
-      // Trigger theme change cleanly at 42% of the transition
-      if (p >= 0.42 && !switchedRef.current) {
+      // Trigger theme change cleanly at the finishing strike (62%)
+      if (p >= 0.62 && !switchedRef.current) {
         switchedRef.current = true
         onToggle()
       }
 
       if (animating === "to-night") {
-        // Day -> Night: Black ninja dashes in with sakura petals, clashes at center, night sweeps over
-        if (p < 0.45) {
+        // Day -> Night: Black ninja dashes in, 3-hit sword duel, finishing slash defeats White ninja, night sweeps over
+        if (p < 0.6) {
           drawDayBackdrop()
         } else {
           drawDayBackdrop()
           ctx.save()
           ctx.beginPath()
-          const sweep = Math.min(1, (p - 0.45) / 0.3)
+          const sweep = Math.min(1, (p - 0.6) / 0.25)
           ctx.rect(0, 0, w * sweep, h)
           ctx.clip()
           drawNightBackdrop()
           ctx.restore()
         }
 
-        drawDecorations(p > 0.5)
+        drawDecorations(p > 0.65)
 
         // Sakura petals swirl across
         petals.forEach((pt) => {
@@ -371,56 +422,82 @@ export default function NinjaThemeToggle({ theme, onToggle, compact = false }: N
           ctx.save()
           ctx.translate(pt.x, pt.y)
           ctx.rotate(pt.rot)
-          ctx.fillStyle = `rgba(244, 114, 182, ${pt.alpha * (1 - p * 0.5)})`
+          ctx.fillStyle = `rgba(244, 114, 182, ${pt.alpha * (1 - p * 0.45)})`
           ctx.beginPath()
           ctx.ellipse(0, 0, pt.r, pt.r * 0.55, 0, 0, Math.PI * 2)
           ctx.fill()
           ctx.restore()
         })
 
-        // White ninja holds right then exits
-        if (p < 0.58) {
-          const wx = w - 20 - Math.min(p, 0.38) * (w * 0.45)
-          drawNinja(ctx, wx, h * 0.56, 0.92, true, false, p > 0.3 ? "dash" : "idle", p * 6)
-        }
+        const cx = w * 0.5
 
-        // Black ninja dashes in to clash, then settles at Moon
-        const bx = p < 0.45 ? 10 + (p / 0.45) * (w * 0.34) : w * 0.44 - ((p - 0.45) / 0.55) * (w * 0.44 - 22)
-        drawNinja(ctx, bx, h * 0.56, 0.92, false, true, p < 0.78 ? "dash" : "idle", p * 6)
-
-        // Bright blade clash spark around p = 0.36..0.52
-        if (p >= 0.35 && p <= 0.53) {
-          const sparkAlpha = 1 - Math.abs(p - 0.44) / 0.09
-          ctx.save()
-          ctx.strokeStyle = `rgba(255, 255, 255, ${sparkAlpha})`
-          ctx.lineWidth = 1.6
-          const cx = w * 0.48
-          const cy = h * 0.46
-          for (let a = 0; a < 6; a++) {
-            const ang = (a / 6) * Math.PI * 2 + p * 8
-            ctx.beginPath()
-            ctx.moveTo(cx, cy)
-            ctx.lineTo(cx + Math.cos(ang) * 9, cy + Math.sin(ang) * 9)
-            ctx.stroke()
+        // White ninja: dashes to center, duels, then gets knocked back & dissolves after finishing slash (p > 0.62)
+        if (p < 0.78) {
+          let wx = w - 20
+          let wy = h * 0.56
+          let wAlpha = 1
+          if (p < 0.22) {
+            wx = w - 20 - (p / 0.22) * (w - 20 - (cx + 10))
+          } else if (p < 0.62) {
+            wx = cx + 10 + Math.sin((p - 0.22) * 35) * 3.5
+          } else {
+            const ko = (p - 0.62) / 0.16
+            wx = cx + 10 + ko * 18
+            wy = h * 0.56 + ko * 6
+            wAlpha = Math.max(0, 1 - ko)
           }
+          ctx.save()
+          ctx.globalAlpha = wAlpha
+          drawNinja(ctx, wx, wy, 0.92, true, false, p < 0.62 ? "dash" : "idle", p * 8)
           ctx.restore()
         }
+
+        // Black ninja: dashes in, duels, then settles on the Moon
+        let bx = 22
+        if (p < 0.22) {
+          bx = 10 + (p / 0.22) * (cx - 20)
+        } else if (p < 0.65) {
+          bx = cx - 10 + Math.cos((p - 0.22) * 35) * 3.5
+        } else {
+          const ret = (p - 0.65) / 0.35
+          bx = cx - 10 - ret * (cx - 10 - 22)
+        }
+        drawNinja(ctx, bx, h * 0.56, 0.92, false, true, p < 0.85 ? "dash" : "idle", p * 8)
+
+        // 3-hit sword slashes & sparks during duel (p = 0.22..0.66)
+        if (p >= 0.22 && p <= 0.36) {
+          const a = 1 - Math.abs(p - 0.29) / 0.07
+          drawSlashArc(ctx, cx, h * 0.48, 12, -1.2, 0.9, "#38BDF8", a)
+          drawSparks(ctx, cx, h * 0.48, p * 12, a)
+        }
+        if (p >= 0.36 && p <= 0.5) {
+          const a = 1 - Math.abs(p - 0.43) / 0.07
+          drawSlashArc(ctx, cx, h * 0.48, 13, 1.9, 4.1, "#EF4444", a)
+          drawSparks(ctx, cx + 2, h * 0.46, p * 15, a)
+        }
+        if (p >= 0.5 && p <= 0.66) {
+          const a = 1 - Math.abs(p - 0.58) / 0.08
+          drawSlashArc(ctx, cx + 4, h * 0.48, 15, -0.9, 1.3, "#EF4444", a)
+          drawSlashArc(ctx, cx + 4, h * 0.48, 15, 2.2, 4.4, "#FFFFFF", a)
+          drawSparks(ctx, cx + 5, h * 0.48, p * 18, a)
+        }
       } else {
-        // Night -> Day: White ninja leaps in with flying kick, shattering dark night into Voronoi shards
+        // Night -> Day: White ninja leaps in, 3-hit sword duel, finishing kick+slash defeats Black ninja & shatters night
         drawDayBackdrop()
         drawDecorations(false)
 
-        if (p < 0.25) {
+        const cx = w * 0.5
+
+        if (p < 0.58) {
           drawNightBackdrop()
           drawDecorations(true)
-          drawNinja(ctx, 22, h * 0.56, 0.92, false, true, "idle", p * 4)
         } else {
-          // Shattering dark sky shards
-          const sp = (p - 0.25) / 0.75
+          // Shattering dark sky shards after finishing strike
+          const sp = (p - 0.58) / 0.42
           shards.forEach((sh) => {
             sh.cx += sh.vx
             sh.cy += sh.vy
-            sh.vy += 0.14
+            sh.vy += 0.16
             sh.rot += sh.vrot
             const alpha = Math.max(0, 1 - sp * 1.25)
             if (alpha <= 0) return
@@ -442,10 +519,62 @@ export default function NinjaThemeToggle({ theme, onToggle, compact = false }: N
           })
         }
 
-        // White ninja leaps from left-center to right sun disc
-        const arcY = Math.sin(p * Math.PI) * 10
-        const wx = 18 + p * (w - 38)
-        drawNinja(ctx, wx, h * 0.56 - arcY, 0.92, true, p < 0.85, p < 0.8 ? "kick" : "idle", p * 6)
+        // Black ninja: lunges to center, duels, then gets defeated & dissolves after p = 0.58
+        if (p < 0.75) {
+          let bx = 22
+          let by = h * 0.56
+          let bAlpha = 1
+          if (p < 0.22) {
+            bx = 22 + (p / 0.22) * (cx - 10 - 22)
+          } else if (p < 0.58) {
+            bx = cx - 10 + Math.sin((p - 0.22) * 35) * 3.5
+          } else {
+            const ko = (p - 0.58) / 0.17
+            bx = cx - 10 - ko * 18
+            by = h * 0.56 + ko * 6
+            bAlpha = Math.max(0, 1 - ko)
+          }
+          ctx.save()
+          ctx.globalAlpha = bAlpha
+          drawNinja(ctx, bx, by, 0.92, false, true, p < 0.58 ? "dash" : "idle", p * 8)
+          ctx.restore()
+        }
+
+        // White ninja: dashes in from right, duels, delivers leaping kick+slash, lands on Sun
+        let wx = w - 20
+        let wy = h * 0.56
+        let pose: "idle" | "dash" | "kick" = "idle"
+        if (p < 0.22) {
+          wx = w - 12 - (p / 0.22) * (w - 12 - (cx + 10))
+          pose = "dash"
+        } else if (p < 0.55) {
+          wx = cx + 10 + Math.cos((p - 0.22) * 35) * 3.5
+          pose = "dash"
+        } else if (p < 0.85) {
+          const lp = (p - 0.55) / 0.3
+          wx = cx + 10 + lp * (w - 20 - (cx + 10))
+          wy = h * 0.56 - Math.sin(lp * Math.PI) * 9
+          pose = "kick"
+        }
+        drawNinja(ctx, wx, wy, 0.92, true, p >= 0.55 && p < 0.85, pose, p * 8)
+
+        // 3-hit sword slashes & sparks during duel
+        if (p >= 0.22 && p <= 0.35) {
+          const a = 1 - Math.abs(p - 0.285) / 0.065
+          drawSlashArc(ctx, cx, h * 0.48, 12, 1.9, 4.1, "#38BDF8", a)
+          drawSparks(ctx, cx, h * 0.48, p * 12, a)
+        }
+        if (p >= 0.35 && p <= 0.48) {
+          const a = 1 - Math.abs(p - 0.415) / 0.065
+          drawSlashArc(ctx, cx, h * 0.48, 13, -1.2, 0.9, "#EF4444", a)
+          drawSparks(ctx, cx - 2, h * 0.46, p * 15, a)
+        }
+        if (p >= 0.48 && p <= 0.64) {
+          const a = 1 - Math.abs(p - 0.56) / 0.08
+          drawSlashArc(ctx, cx - 4, h * 0.48, 15, -1.1, 1.2, "#38BDF8", a)
+          drawSlashArc(ctx, cx - 4, h * 0.48, 15, 2.0, 4.3, "#FFFFFF", a)
+          drawSparks(ctx, cx - 5, h * 0.48, p * 18, a)
+        }
       }
 
       if (p < 1) {
