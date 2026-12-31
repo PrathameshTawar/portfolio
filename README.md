@@ -1,5 +1,7 @@
 # Prathamesh Taware | AI Engineer & Full-Stack Developer Portfolio
 
+> **Live Portfolio:** [https://portfolio-otft.onrender.com/](https://portfolio-otft.onrender.com/) — Click to view the live deployed site directly (no cloning or local setup required).
+
 A living proof-of-work platform showcasing low-latency LLM orchestration pipelines, distributed agent swarms, patent-backed memory synchronization protocols, and production full-stack systems.
 
 ---
